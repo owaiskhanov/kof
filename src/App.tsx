@@ -18,6 +18,35 @@ interface AppProps {
   path?: string;
 }
 
+const SPLASH_SHOWN_DATE_KEY = "king-of-fruits:splash-shown-date";
+const SPLASH_SESSION_DATE_KEY = `${SPLASH_SHOWN_DATE_KEY}:session`;
+
+function localDateKey(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function shouldShowDailySplash() {
+  const today = localDateKey(new Date());
+
+  try {
+    if (window.localStorage.getItem(SPLASH_SHOWN_DATE_KEY) === today) return false;
+    window.localStorage.setItem(SPLASH_SHOWN_DATE_KEY, today);
+    return true;
+  } catch {
+    // Fall back to this browser tab's session if persistent storage is unavailable.
+    try {
+      if (window.sessionStorage.getItem(SPLASH_SESSION_DATE_KEY) === today) return false;
+      window.sessionStorage.setItem(SPLASH_SESSION_DATE_KEY, today);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+
 export default function App({ path }: AppProps = {}) {
   const pathname = (path ?? (typeof window === "undefined" ? "/" : window.location.pathname)).replace(/\/+$/, "") || "/";
   const isHome = pathname === "/";
@@ -25,7 +54,7 @@ export default function App({ path }: AppProps = {}) {
   const [showSplash, setShowSplash] = useState(false);
 
   useEffect(() => {
-    setShowSplash(true);
+    if (shouldShowDailySplash()) setShowSplash(true);
   }, []);
 
   const completeSplash = useCallback(() => setShowSplash(false), []);
