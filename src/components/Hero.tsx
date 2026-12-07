@@ -16,7 +16,7 @@ const facts = ["Same-day delivery", "Naturally ripened", "Hand-picked Hapus"];
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 md:pb-24 lg:pt-44">
-      {/* Ambient colour — soft, slow drifting orbs */}
+      {/* Ambient colour: soft, slow drifting orbs */}
       <div
         aria-hidden="true"
         className="animate-drift pointer-events-none absolute -top-48 -left-40 size-[38rem] rounded-full bg-mango-200/45 blur-3xl"
@@ -47,7 +47,7 @@ export function Hero() {
 
           <p className="animate-fade-up mt-6 max-w-lg text-[17px] leading-relaxed text-ink-500 [animation-delay:240ms] sm:text-lg">
             Hand-picked Alphonso mangoes from the Konkan coast, naturally ripened at our Jogeshwari
-            store and delivered anywhere in Mumbai — the same day you order.
+            store and delivered anywhere in Mumbai, the same day you order.
           </p>
 
           <div className="animate-fade-up mt-9 flex flex-wrap items-center gap-3 [animation-delay:360ms]">
@@ -82,7 +82,7 @@ export function Hero() {
             />
             <img
               src={logo}
-              alt="King of Fruits — the word KING shaped like a mango with a green leaf"
+              alt="King of Fruits: the word KING shaped like a mango with a green leaf"
               width={1200}
               height={906}
               fetchPriority="high"

@@ -58,7 +58,7 @@ export const features = [
   },
   {
     title: "Same-day across Mumbai",
-    body: `Order before ${brand.orderCutoff} and your box leaves our Jogeshwari store the same afternoon — from Churchgate to Borivali, Thane to Navi Mumbai.`,
+    body: `Order before ${brand.orderCutoff} and your box leaves our Jogeshwari store the same afternoon, from Churchgate to Borivali, Thane to Navi Mumbai.`,
   },
 ];
 

@@ -33,7 +33,7 @@ export function Nav() {
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
-        <a href="#top" className="group flex items-center gap-3" aria-label={`${brand.name} — home`}>
+        <a href="#top" className="group flex items-center gap-3" aria-label={`${brand.name}, home`}>
           <img
             src={logo}
             alt=""

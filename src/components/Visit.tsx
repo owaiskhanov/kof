@@ -70,9 +70,9 @@ export function Visit() {
               </div>
             </div>
 
-            {/* Map — toned down to feel like paper */}
+            {/* Map: toned down to feel like paper */}
             <div className="relative min-h-[20rem] overflow-hidden bg-cream-200 lg:min-h-full">
-              {/* Decorative fallback — visible until the map loads (or if it can't) */}
+              {/* Decorative fallback: visible until the map loads (or if it can't) */}
               <div aria-hidden="true" className="absolute inset-0 grid place-items-center">
                 <span className="blob-shape animate-blob absolute size-72 bg-mango-100/80 blur-2xl" />
                 <span className="relative grid place-items-center">

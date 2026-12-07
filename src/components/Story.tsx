@@ -49,7 +49,7 @@ export function Story() {
           </Reveal>
           <Reveal as="p" delay={160} className="mt-6 leading-relaxed text-ink-500">
             We visit the orchards every season, buy by the crate and ripen everything ourselves at
-            the Jogeshwari store. No chemicals, no cold storage — just hay, patience and a daily
+            the Jogeshwari store. No chemicals, no cold storage; just hay, patience and a daily
             sniff test.
           </Reveal>
 
