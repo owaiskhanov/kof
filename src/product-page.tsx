@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Check, Heart, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
 import DepotOrderButton from '@/components/ui/depot-order-button';
 
@@ -9,9 +10,9 @@ export default function ProductPage() {
   return (
     <main className="page-shell">
       <header className="site-header">
-        <a className="brand-logo" href="#top" aria-label="King of Fruits home">
+        <Link className="brand-logo" to="/" aria-label="King of Fruits home">
           <img src="/brand-assets/glossy-mango-king-fruit-logo.png" alt="King of Fruits" />
-        </a>
+        </Link>
         <div className="header-note"><span className="season-dot" /> Mango season, made more thoughtful</div>
         <a className="story-link" href="#our-promise">Our promise <ArrowRight size={15} strokeWidth={1.7} /></a>
       </header>

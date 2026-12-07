@@ -1,6 +1,6 @@
 # King of Fruits
 
-A responsive Alphonso mango product page built with React, TypeScript, Vite, and Tailwind CSS. The depot-style order button lives in `components/ui/depot-order-button.tsx` and is integrated into the product card.
+A responsive King of Fruits site built with React, TypeScript, Vite, and Tailwind CSS. The landing page is the home route (`/`); visitors can open the Alphonso product page at `/product` by clicking the mango or a shop CTA. The depot-style order button lives in `components/ui/depot-order-button.tsx` and is integrated into the product card.
 
 ## Development
 
