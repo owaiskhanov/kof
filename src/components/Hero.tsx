@@ -25,6 +25,17 @@ const facts = ["Same-day delivery in season", "Naturally ripened", "Hand-picked 
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 md:pb-24 lg:pt-44">
+      {/* Full-bleed botanical backdrop, washed out behind the copy for contrast. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <img
+          src="/hero-mango-backdrop.webp"
+          alt=""
+          className="size-full object-cover object-center opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-cream-100/92 via-cream-100/84 to-cream-100/68" />
+        <div className="absolute inset-0 bg-gradient-to-b from-cream-100/40 via-transparent to-cream-100/90" />
+      </div>
+
       {/* Ambient colour: soft, slow drifting orbs */}
       <div
         aria-hidden="true"
