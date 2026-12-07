@@ -34,7 +34,7 @@ export default function LandingPage() {
       <section className="immersive-hero">
         <div className="hero-backdrop" aria-hidden="true" />
         <header className="landing-nav">
-          <Link className="landing-brand" to="/" aria-label="King of Fruits home"><img src="/brand-assets/glossy-mango-king-fruit-logo.png" alt="King of Fruits" /></Link>
+          <Link className="landing-brand" to="/" aria-label="King of Fruits home"><img src="/brand-assets/glossy-mango-king-fruit-logo.png?v=2" alt="" /><span>King of Fruits<small>PURE MANGOES, FOR INDIA</small></span></Link>
           <nav aria-label="Main navigation"><a href="#farm-to-warehouse">Our journey</a><a href="#our-promise">Our promise</a><Link className="nav-shop" to="/product">Shop Alphonso <ArrowRight size={15} /></Link></nav>
         </header>
         <div className="landing-hero-inner">
@@ -48,7 +48,7 @@ export default function LandingPage() {
           <Link to="/product" className="landing-fruit-card" aria-label="Explore Alphonso mangoes">
             <div className="fruit-card-top"><span>INDIAN MANGOES, WITH CARE</span><span className="fruit-card-icon"><ArrowRight size={15} /></span></div>
             <div className="landing-fruit-halo" />
-            <img src="/alphonso-mango-product-cutout.png" alt="Fresh Indian Alphonso mangoes" />
+            <img className="hero-mango-art" src="/alphonso-mango-hero.png" alt="Fresh Indian Alphonso mangoes" />
             <div className="fruit-card-bottom"><span><b>Alphonso</b><small>India's golden mango</small></span><span className="fruit-card-price">₹1,200 <small>/ dozen</small></span></div>
             <div className="landing-sticker"><Sparkles size={15} /><span>Picked with<br />care</span></div>
           </Link>
@@ -94,7 +94,7 @@ export default function LandingPage() {
         </section>
       </div>
 
-      <footer className="landing-footer"><Link to="/" className="footer-brand"><img src="/brand-assets/glossy-mango-king-fruit-logo.png" alt="" />King of Fruits</Link><span>Pure mangoes, for India.</span><Link to="/product">Alphonso mango <ArrowRight size={13} /></Link></footer>
+      <footer className="landing-footer"><Link to="/" className="footer-brand"><img src="/brand-assets/glossy-mango-king-fruit-logo.png?v=2" alt="" />King of Fruits</Link><span>Pure mangoes, for India.</span><Link to="/product">Alphonso mango <ArrowRight size={13} /></Link></footer>
     </main>
   );
 }
