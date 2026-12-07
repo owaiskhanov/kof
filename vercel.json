@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "king-of-fruits.vercel.app"
+        }
+      ],
+      "destination": "https://kof.stalite.in/:path*",
+      "permanent": true
+    }
+  ]
+}

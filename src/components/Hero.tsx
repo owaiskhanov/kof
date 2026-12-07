@@ -86,14 +86,22 @@ export function Hero() {
               aria-hidden="true"
               className="animate-blob absolute inset-[12%] -z-10 rounded-[48%] bg-linear-to-br from-mango-100/80 via-cream-200/75 to-leaf-100/80 blur-sm"
             />
-            <img
-              src="/premium-mango-box-cutout.png"
-              alt="Premium King of Fruits mango box with fresh Alphonso mangoes"
-              width={1536}
-              height={1024}
-              fetchPriority="high"
-              className="h-full w-full object-contain drop-shadow-[0_28px_28px_rgba(89,54,18,0.2)]"
-            />
+            <picture className="block h-full w-full">
+              <source
+                type="image/webp"
+                srcSet="/premium-mango-box-768.webp 768w, /premium-mango-box-1200.webp 1200w, /premium-mango-box-1536.webp 1536w"
+                sizes="(min-width: 1024px) 544px, (min-width: 640px) 448px, calc(100vw - 3rem)"
+              />
+              <img
+                src="/premium-mango-box-cutout.png"
+                alt="Premium King of Fruits mango box with fresh Alphonso mangoes"
+                width={1536}
+                height={1024}
+                fetchPriority="high"
+                decoding="async"
+                className="h-full w-full object-contain drop-shadow-[0_28px_28px_rgba(89,54,18,0.2)]"
+              />
+            </picture>
           </div>
         </div>
       </div>
