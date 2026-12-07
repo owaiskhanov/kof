@@ -9,6 +9,8 @@ export type BlogPost = {
   slug: string;
   title: string;
   metaTitle: string;
+  datePublished: string;
+  dateModified: string;
   description: string;
   summary: string;
   intro: string;
@@ -31,18 +33,20 @@ export const blogPosts: BlogPost[] = [
     slug: "alphonso-mango-delivery-powai",
     title: "Ordering Alphonso Mangoes in Powai: A Local Hapus Guide",
     metaTitle: "Alphonso Mango Delivery in Powai | King of Fruits",
+    datePublished: "2026-12-07",
+    dateModified: "2026-12-07",
     description:
       "Looking for Alphonso mangoes in Powai? Learn how to order seasonal Ratnagiri and Devgad Hapus from King of Fruits and confirm delivery to your PIN code.",
     summary:
-      "A practical guide to choosing a Hapus box, confirming delivery to your Powai address and ordering during the short Mumbai mango season.",
+      "A Powai delivery checklist: share the PIN, complex, tower and entry point so the team can verify that day's route and hand-off.",
     intro:
-      "Powai homes have plenty of reasons to make room for Alphonso season, from a family mango afternoon to a box shared between neighbours. King of Fruits brings hand-picked Hapus from Ratnagiri and Devgad to Mumbai during the season. Share your Powai PIN code on WhatsApp to confirm the current delivery route, availability and today's box options before ordering.",
+      "For a Powai Hapus order, the locality name alone may not identify a residential complex or delivery gate. King of Fruits offers seasonal Ratnagiri and Devgad Alphonso from its Jogeshwari West warehouse. Send your six-digit PIN, complex and building or tower on WhatsApp so the team can check the route and current stock before you choose a box.",
     sections: [
       {
         heading: "How to order Hapus in Powai",
         paragraphs: [
           "Start by checking what is available that day. Mango harvests are seasonal, so varieties, box counts and rates can change as the crop moves through the March-to-June season. A quick WhatsApp message lets the team confirm the current selection and whether delivery is available to your exact Powai address.",
-          "When you message, include your PIN code, preferred box size and a convenient contact number. This is especially useful for apartment deliveries: the team can confirm the route and you can share any gate or hand-off details directly, rather than relying on assumptions about a particular building.",
+          "For an apartment or gated complex, include the complex name, building or tower, preferred entry gate and a recipient phone number. Ask the team to confirm that exact address; a PIN code identifies an area, not a tower entrance or doorstep.",
         ],
         bullets: [
           "Half Dozen: 6 mangoes",
@@ -76,18 +80,20 @@ export const blogPosts: BlogPost[] = [
     slug: "buy-hapus-mangoes-lokhandwala",
     title: "Buy Hapus Mangoes in Lokhandwala: An Alphonso Season Guide",
     metaTitle: "Buy Alphonso Hapus Mangoes in Lokhandwala | King of Fruits",
+    datePublished: "2026-12-07",
+    dateModified: "2026-12-07",
     description:
       "Want to buy Hapus mangoes in Lokhandwala, Andheri West? See how to check seasonal Alphonso availability, box sizes and delivery with King of Fruits.",
     summary:
-      "How Lokhandwala shoppers can check the season's Hapus, choose a box and confirm their delivery details with a Mumbai mango seller.",
+      "A Lokhandwala and Andheri West ordering guide focused on a precise complex address, current route confirmation and box selection.",
     intro:
-      "If you are searching for fresh Alphonso mangoes in Lokhandwala, plan around the harvest rather than a year-round catalogue. King of Fruits operates from Jogeshwari West and offers Ratnagiri and Devgad Hapus during Mumbai's mango season. Send your exact Lokhandwala PIN code to confirm availability and the current delivery schedule before placing an order.",
+      "When ordering Hapus for Lokhandwala, include both the area label and the exact building or complex: a landmark alone may not identify the hand-off point. King of Fruits operates from Jogeshwari West and offers Ratnagiri and Devgad Alphonso during mango season. Share the PIN code and full address to check that day's availability and route before placing an order.",
     sections: [
       {
-        heading: "Check today's availability before you choose",
+        heading: "Make a Lokhandwala delivery address easy to confirm",
         paragraphs: [
-          "Alphonso availability changes with the crop and the stage of the season. Ask which boxes are ready to order, what the current rates are and whether delivery is available to your address in Lokhandwala. This simple check helps avoid relying on an old price or a delivery estimate that no longer applies.",
-          "Orders placed before 2 pm are eligible for the business's same-day delivery across Mumbai during the March-to-June season, with availability confirmed by the team. Share your PIN code and a contact number, then agree on the delivery timing through WhatsApp. Avoid assuming that a particular tower, lane or building has a fixed time slot.",
+          "Lokhandwala is often used as a broad area label. In your WhatsApp message, add the building or complex name, the full PIN code and a nearby entrance or hand-off point. If your address is commonly written as Andheri West, include that too; the team can confirm the exact route instead of guessing from a locality name.",
+          "Then ask which boxes are in stock, today's rate and what delivery timing is available. Same-day service is offered in season before 2 pm, subject to route and stock confirmation. Don't rely on a saved price or assume every building has a fixed delivery slot.",
         ],
       },
       {
@@ -116,10 +122,12 @@ export const blogPosts: BlogPost[] = [
     slug: "alphonso-mangoes-goregaon",
     title: "Alphonso Mangoes in Goregaon: How to Order Hapus in Season",
     metaTitle: "Alphonso Mangoes in Goregaon | Seasonal Hapus Delivery",
+    datePublished: "2026-12-07",
+    dateModified: "2026-12-07",
     description:
       "Order seasonal Alphonso mangoes in Goregaon from King of Fruits. Check Ratnagiri and Devgad Hapus availability, box sizes and delivery timing before you buy.",
     summary:
-      "A clear checklist for Goregaon households ordering seasonal Alphonso: verify stock, choose a count and confirm the route to your PIN code.",
+      "A Goregaon East/West checklist for confirming the correct PIN, delivery route and hand-off before ordering seasonal Alphonso.",
     intro:
       "Goregaon shoppers looking for Alphonso mango delivery can order directly from King of Fruits during the Mumbai season. The business is based in Jogeshwari West and sources Hapus from Ratnagiri and Devgad. Since routes and stock can change from day to day, share your exact PIN code to confirm delivery to your Goregaon address before choosing a box.",
     sections: [
@@ -161,17 +169,19 @@ export const blogPosts: BlogPost[] = [
     slug: "hapus-mangoes-malad",
     title: "Hapus Mangoes in Malad: Buying Alphonso in Mumbai Season",
     metaTitle: "Hapus Mango Delivery in Malad | King of Fruits Mumbai",
+    datePublished: "2026-12-07",
+    dateModified: "2026-12-07",
     description:
       "Looking for Hapus mangoes in Malad? Check seasonal Alphonso stock, natural ripening details, box sizes and delivery to your PIN code with King of Fruits.",
     summary:
-      "What to ask before ordering Alphonso in Malad, from today's harvest and ripeness to the exact delivery route and box count.",
+      "A Malad East/West ordering note on confirming a specific PIN, planning around fruit ripeness and checking the day's delivery timing.",
     intro:
-      "For Malad residents planning an Alphonso order, the best first step is a stock and route check. King of Fruits sells seasonal Hapus from Ratnagiri and Devgad, with its warehouse in Jogeshwari West. Message your Malad PIN code to confirm current availability and delivery timing; the team can advise what is in stock for your date.",
+      "For a Malad delivery, specify Malad East or West as well as the six-digit PIN and the full building address. The extra detail helps the team check the correct route and give a current timing estimate. King of Fruits offers seasonal Ratnagiri and Devgad Hapus; ask which batch is available and how ripe it is before choosing a date to serve it.",
     sections: [
       {
         heading: "What to ask when buying Alphonso in Malad",
         paragraphs: [
-          "Ask which box sizes are available, the current price and whether the delivery route covers your exact PIN code. If your delivery has a preferred day or a recipient who may be away, share that before confirming. Same-day service is offered in season for orders placed before 2 pm, but the team should confirm availability and timing for the address.",
+          "Start the message with Malad East or Malad West, then add the six-digit PIN, building name and a convenient hand-off point. Ask whether the route is running to that address on your chosen day and what time window is realistic. During the season, orders before 2 pm may qualify for same-day delivery, subject to confirmation.",
           "A Half Dozen contains 6 mangoes, The Dozen contains 12, and the Gift Box contains 24 according to the current site listings. Harvest quantities and rates can change, so confirm the details directly rather than relying on a saved screenshot or an older post.",
         ],
       },
@@ -201,12 +211,14 @@ export const blogPosts: BlogPost[] = [
     slug: "alphonso-mango-delivery-bandra",
     title: "Alphonso Mango Delivery in Bandra: A Hapus Buying Guide",
     metaTitle: "Alphonso Mango Delivery in Bandra | King of Fruits",
+    datePublished: "2026-12-07",
+    dateModified: "2026-12-07",
     description:
       "Order Ratnagiri and Devgad Alphonso mangoes in Bandra during the season. Check box sizes, gifting options and delivery to your PIN code with King of Fruits.",
     summary:
-      "Planning a seasonal mango box for a Bandra home or as a gift? Check current Hapus availability, delivery details and box counts before ordering.",
+      "A Bandra guide for planning a seasonal mango gift: verify the recipient's PIN, delivery date, box count and note before confirming.",
     intro:
-      "A box of Alphonso can make a thoughtful seasonal gift or a welcome addition to a Bandra table. King of Fruits offers hand-picked Ratnagiri and Devgad Hapus during the Mumbai mango season. Before ordering for yourself or someone else, message the team with the Bandra PIN code to confirm stock, the delivery route and the timing available for that date.",
+      "For a Bandra mango gift, confirm the recipient's full address and phone number before choosing a delivery date. King of Fruits offers seasonal Ratnagiri and Devgad Hapus, including a 24-mango Gift Box described on the site as hand-wrapped with a note. Message the recipient's PIN code and preferred date to check stock and the route before promising delivery.",
     sections: [
       {
         heading: "Choosing a Hapus box for a Bandra home or gift",

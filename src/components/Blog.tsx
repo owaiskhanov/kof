@@ -10,6 +10,15 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
   );
 }
 
+function formatBlogDate(date: string) {
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(`${date}T12:00:00+05:30`));
+}
+
 function Breadcrumbs({ current }: { current: string }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-8 text-sm text-ink-500">
@@ -104,6 +113,8 @@ export function BlogPostPage({ slug }: { slug: string }) {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     headline: post.title,
     description: post.description,
+    datePublished: post.datePublished,
+    dateModified: post.dateModified,
     keywords: post.keywords.join(", "),
     image: `${CANONICAL_ORIGIN}/social-share.jpg`,
     author: { "@type": "Organization", name: "King of Fruits", url: CANONICAL_ORIGIN },
@@ -134,6 +145,17 @@ export function BlogPostPage({ slug }: { slug: string }) {
           <p className="text-xs font-medium tracking-[0.2em] text-mango-700 uppercase">Mumbai neighbourhood guide</p>
           <h1 className="font-display mt-4 text-4xl leading-[1.08] font-light text-ink-900 sm:text-6xl">{post.title}</h1>
           <p className="mt-6 max-w-3xl text-xl leading-relaxed text-ink-500">{post.intro}</p>
+          <p className="mt-4 text-sm text-ink-500">
+            By <span className="font-medium text-ink-700">King of Fruits</span>
+            <span aria-hidden="true"> · </span>
+            Published <time dateTime={post.datePublished}>{formatBlogDate(post.datePublished)}</time>
+            {post.dateModified !== post.datePublished && (
+              <>
+                <span aria-hidden="true"> · </span>
+                Updated <time dateTime={post.dateModified}>{formatBlogDate(post.dateModified)}</time>
+              </>
+            )}
+          </p>
 
           <div className="mt-12 space-y-10">
             {post.sections.map((section) => (
