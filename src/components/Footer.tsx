@@ -1,6 +1,6 @@
 import { brand, navLinks, whatsappLink } from "@/content";
 import { LeafMark } from "./Icons";
-const logo = "/logo.webp";
+const logo = "/king-of-fruits-logo.webp";
 
 export function Footer() {
   return (
@@ -9,7 +9,7 @@ export function Footer() {
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
             <a href="/" className="inline-flex items-center gap-3">
-              <img src={logo} alt="" className="h-10 w-auto" />
+              <img src={logo} alt="" width={1200} height={1100} className="h-9 w-auto" />
               <span className="font-display text-xl text-ink-900">
                 King <span className="text-ink-400 italic">of</span> Fruits
               </span>

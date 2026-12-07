@@ -3,7 +3,7 @@ import { cn } from "@/utils/cn";
 import { brand, navLinks, whatsappLink } from "@/content";
 import { Button } from "./Button";
 import { MenuIcon, WhatsAppIcon } from "./Icons";
-const logo = "/logo.webp";
+const logo = "/king-of-fruits-logo.webp";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -37,7 +37,9 @@ export function Nav() {
           <img
             src={logo}
             alt=""
-            className="h-9 w-auto transition-transform duration-500 ease-out group-hover:-rotate-6"
+            width={1200}
+            height={1100}
+            className="h-8 w-auto transition-transform duration-500 ease-out group-hover:-rotate-6"
           />
           <span className="font-display text-[1.15rem] leading-none text-ink-900">
             King <span className="text-ink-400 italic">of</span> Fruits
