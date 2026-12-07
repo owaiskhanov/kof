@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { brand, whatsappLink } from "@/content";
 import { Button } from "./Button";
 import { LeafMark, WhatsAppIcon } from "./Icons";
-import { RotatingBadge } from "./RotatingBadge";
-import { KingLogo } from "./KingLogo";
 
 function currentSeasonLabel() {
   const month = new Date().getMonth(); // 0 = Jan
@@ -81,28 +79,21 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Logo */}
+        {/* Product image */}
         <div className="animate-fade-in order-1 mx-auto w-full max-w-[22rem] [animation-delay:150ms] sm:max-w-[28rem] lg:order-2 lg:max-w-[34rem]">
-          <div className="relative aspect-square">
+          <div className="relative isolate aspect-[3/2]">
             <div
               aria-hidden="true"
-              className="animate-blob absolute inset-[5%] bg-linear-to-br from-mango-100 via-cream-200 to-leaf-100"
+              className="animate-blob absolute inset-[12%] -z-10 rounded-[48%] bg-linear-to-br from-mango-100/80 via-cream-200/75 to-leaf-100/80 blur-sm"
             />
-            <div
-              aria-hidden="true"
-              className="animate-blob-slow absolute inset-[16%] bg-[#1B5E20]/55 blur-2xl"
+            <img
+              src="/premium-mango-box-cutout.png"
+              alt="Premium King of Fruits mango box with fresh Alphonso mangoes"
+              width={1536}
+              height={1024}
+              fetchPriority="high"
+              className="h-full w-full object-contain drop-shadow-[0_28px_28px_rgba(89,54,18,0.2)]"
             />
-            <div className="animate-float absolute inset-[3%]">
-              <KingLogo
-                size={390}
-                variant="floating"
-                animate={false}
-                interactive3D
-                responsive
-                className="h-full w-full drop-shadow-[0_32px_40px_rgba(184,101,10,0.22)]"
-              />
-            </div>
-            <RotatingBadge className="absolute top-[2%] left-0 sm:top-[4%] sm:left-[1%]" />
           </div>
         </div>
       </div>
