@@ -1,10 +1,8 @@
-import logo from "@/assets/logo.webp";
 import { brand, navLinks, whatsappLink } from "@/content";
 import { LeafMark } from "./Icons";
+const logo = "/logo.webp";
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="relative border-t border-cream-300/80 pt-16 pb-10">
       <div className="mx-auto max-w-6xl px-6">
@@ -17,8 +15,8 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-5 leading-relaxed text-ink-500">
-              Alphonso mangoes from the Konkan coast, ripened by hand in Jogeshwari and delivered
-              across Mumbai the same day.
+              Hand-picked Alphonso (Hapus) mangoes from Ratnagiri and Devgad, naturally ripened in hay
+              and delivered across Mumbai from Jogeshwari West.
             </p>
           </div>
 
@@ -61,16 +59,6 @@ export function Footer() {
                     {brand.email}
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={brand.instagram}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-ink-700 transition-colors hover:text-mango-700"
-                  >
-                    Instagram
-                  </a>
-                </li>
               </ul>
             </div>
           </div>
@@ -80,7 +68,7 @@ export function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 pt-7 text-xs text-ink-400 sm:flex-row">
           <p>
-            © {year} {brand.name}. {brand.area}.
+            © {brand.name}. {brand.area}.
           </p>
           <p className="flex items-center gap-2">
             Season runs March to June

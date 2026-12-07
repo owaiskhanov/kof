@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/utils/cn";
-import logo from "@/assets/logo.webp";
 import { brand, navLinks, whatsappLink } from "@/content";
 import { Button } from "./Button";
 import { MenuIcon, WhatsAppIcon } from "./Icons";
+const logo = "/logo.webp";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);

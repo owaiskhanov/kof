@@ -21,26 +21,31 @@ function istMinutesNow(): number {
 }
 
 /**
- * Live countdown to the same-day order cutoff (store time, IST).
+ * Live countdown to the in-season same-day order cutoff (warehouse time, IST).
+ * Start empty so server-rendered HTML and the first client render match.
  */
-export function useCutoff(cutoffHour = 14): Cutoff {
-  const compute = (): Cutoff => {
-    const minutesLeft = cutoffHour * 60 - istMinutesNow();
-    const h = Math.floor(Math.max(minutesLeft, 0) / 60);
-    const m = Math.max(minutesLeft, 0) % 60;
-    return {
-      minutesLeft,
-      beforeCutoff: minutesLeft > 0,
-      label: h > 0 ? `${h}h ${m}m` : `${m}m`,
-    };
-  };
-
-  const [state, setState] = useState<Cutoff>(compute);
+export function useCutoff(cutoffHour = 14): Cutoff | null {
+  const [state, setState] = useState<Cutoff | null>(null);
 
   useEffect(() => {
-    const id = window.setInterval(() => setState(compute()), 30_000);
+    const compute = (): Cutoff | null => {
+      const month = new Date().getMonth();
+      if (month < 2 || month > 5) return null;
+
+      const minutesLeft = cutoffHour * 60 - istMinutesNow();
+      const h = Math.floor(Math.max(minutesLeft, 0) / 60);
+      const m = Math.max(minutesLeft, 0) % 60;
+      return {
+        minutesLeft,
+        beforeCutoff: minutesLeft > 0,
+        label: h > 0 ? `${h}h ${m}m` : `${m}m`,
+      };
+    };
+
+    const update = () => setState(compute());
+    update();
+    const id = window.setInterval(update, 30_000);
     return () => window.clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cutoffHour]);
 
   return state;

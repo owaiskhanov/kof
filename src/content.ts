@@ -11,7 +11,6 @@ export const brand = {
   phoneDisplay: "086551 15473",
   phoneHref: "tel:+918655115473",
   email: "hello@kingoffruits.in",
-  instagram: "https://instagram.com/",
   addressLines: [
     "Gala No. 20, Arb Heights",
     "Hill Park Road, off Swami Vivekanand Road",
@@ -26,7 +25,7 @@ export const brand = {
 
 export const whatsappLink = (message?: string) => {
   const text = encodeURIComponent(
-    message ?? "Hi King of Fruits! I'd like to order Alphonso mangoes for same-day delivery."
+    message ?? "Hi King of Fruits! I'd like to order Alphonso mangoes. Please confirm availability and delivery timing."
   );
   return `https://wa.me/${brand.whatsappNumber}?text=${text}`;
 };
@@ -35,16 +34,50 @@ export const navLinks = [
   { label: "Why Alphonso", href: "#why" },
   { label: "Boxes", href: "#boxes" },
   { label: "Delivery", href: "#delivery" },
-  { label: "Visit", href: "#visit" },
+  { label: "FAQs", href: "#faq" },
+  { label: "Warehouse", href: "#visit" },
+];
+
+export const faqs = [
+  {
+    question: "Where can I buy Alphonso mangoes in Mumbai?",
+    answer:
+      "Order hand-picked Alphonso, also known as Hapus, from King of Fruits. We deliver across Mumbai from our Jogeshwari West warehouse. Message us on WhatsApp to place an order and confirm availability.",
+  },
+  {
+    question: "Do you offer same-day Hapus mango delivery in Mumbai?",
+    answer:
+      "During the March to June mango season, orders placed before 2 pm are delivered the same day across Mumbai. Orders placed after the cutoff are delivered the next day. Message us to confirm current availability.",
+  },
+  {
+    question: "Where is the King of Fruits warehouse?",
+    answer:
+      "Gala No. 20, Arb Heights, Hill Park Road, off Swami Vivekanand Road, Shastri Nagar, Jogeshwari West, Mumbai, Maharashtra 400102. Please call or message before visiting to confirm availability.",
+  },
+  {
+    question: "How are your Alphonso mangoes ripened?",
+    answer:
+      "Our Alphonso mangoes are naturally ripened in hay. We do not use calcium carbide.",
+  },
+  {
+    question: "Which Alphonso mango boxes can I order?",
+    answer:
+      "Choose a Half Dozen box with 6 mangoes, The Dozen with 12 mangoes, or a Gift Box with 24 mangoes. Contact us on WhatsApp to confirm today's availability and rates.",
+  },
+  {
+    question: "Where do your Alphonso mangoes come from?",
+    answer:
+      "We source Alphonso mangoes from Ratnagiri and Devgad on the Konkan coast of Maharashtra.",
+  },
 ];
 
 export const tickerItems = [
-  "Same-day delivery across Mumbai",
+  "Same-day delivery in season across Mumbai",
   "Hand-picked Alphonso",
   "Naturally ripened, no carbide",
-  "Store in Jogeshwari",
+  "Order Hapus mangoes in Mumbai",
   "Ratnagiri & Devgad orchards",
-  "Order before 2 pm for today",
+  "In season, order before 2 pm for today",
 ];
 
 export const features = [
@@ -57,8 +90,8 @@ export const features = [
     body: "No carbide, no shortcuts. Our Alphonso ripen slowly in hay the traditional way, so the flesh is saffron, fibreless and honey-sweet.",
   },
   {
-    title: "Same-day across Mumbai",
-    body: `Order before ${brand.orderCutoff} and your box leaves our Jogeshwari store the same afternoon, from Churchgate to Borivali, Thane to Navi Mumbai.`,
+    title: "Same-day delivery in season",
+    body: `During the March to June season, order before ${brand.orderCutoff} and your box leaves our Jogeshwari warehouse for same-day delivery across Mumbai.`,
   },
 ];
 
@@ -95,14 +128,14 @@ export const boxes: Box[] = [
 export const steps = [
   {
     title: "Tell us what you'd like",
-    body: "Message us on WhatsApp or call the store. Pick a box, tell us the size you prefer and where to send it.",
+    body: "Message us on WhatsApp to confirm seasonal availability and delivery to your area. Choose a box and tell us where to send it.",
   },
   {
     title: "We pack it fresh",
-    body: "Every mango is checked by hand at our Jogeshwari store and packed in hay so it travels the way it should.",
+    body: "Every mango is checked by hand at our Jogeshwari warehouse and packed in hay so it travels the way it should.",
   },
   {
-    title: "At your door, today",
-    body: `Orders placed before ${brand.orderCutoff} are delivered the same day, anywhere in Mumbai. Later orders arrive first thing tomorrow.`,
+    title: "Delivered across Mumbai",
+    body: `During the March to June season, orders placed before ${brand.orderCutoff} are delivered the same day. Later orders arrive the next day.`,
   },
 ];
