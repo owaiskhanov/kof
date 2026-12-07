@@ -42,11 +42,11 @@ export function PinCodeDirections() {
           onChange={(event) => setPinCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
           aria-describedby="pin-directions-help"
           required
-          className="min-w-0 flex-1 rounded-full border border-cream-300 bg-cream-50 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-mango-600 focus:outline-2 focus:outline-offset-2 focus:outline-mango-500"
+          className="min-w-0 flex-1 rounded-full border border-cream-300 bg-cream-50 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-mango-600 focus:outline-2 focus:outline-offset-2 focus:outline-mango-600"
         />
         <button
           type="submit"
-          className="inline-flex shrink-0 items-center justify-center rounded-full bg-ink-900 px-5 py-3 text-sm font-medium text-cream-50 transition-colors hover:bg-mango-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mango-500"
+          className="inline-flex shrink-0 items-center justify-center rounded-full bg-ink-900 px-5 py-3 text-sm font-medium text-cream-50 transition-colors hover:bg-mango-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mango-600"
         >
           Show route and ETA
         </button>
