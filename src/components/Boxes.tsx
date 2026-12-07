@@ -1,16 +1,28 @@
+import { useEffect, useState } from "react";
 import { cn } from "@/utils/cn";
 import { boxes, whatsappLink } from "@/content";
 import { Button } from "./Button";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
+function currentMangoSeason() {
+  const month = new Date().getMonth();
+  return month >= 2 && month <= 5;
+}
+
 export function Boxes() {
+  const [inSeason, setInSeason] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    setInSeason(currentMangoSeason());
+  }, []);
+
   return (
     <section id="boxes" className="relative scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            eyebrow="This season's boxes"
+            eyebrow={inSeason ? "This season's boxes" : inSeason === false ? "For the next mango season" : "Seasonal mango boxes"}
             title={
               <>
                 Packed in hay, <em className="text-mango-600 italic">never in a hurry.</em>
@@ -18,7 +30,11 @@ export function Boxes() {
             }
           />
           <Reveal as="p" delay={200} className="max-w-xs text-sm leading-relaxed text-ink-500 md:text-right">
-            Prices move with the harvest. Message us for today's rate and the sizes we have in.
+            {inSeason
+              ? "Prices can move with the harvest. Message us to confirm today's rate and availability."
+              : inSeason === false
+                ? "Mangoes are seasonal. Message us about next season's box options and rates."
+                : "Message us to confirm seasonal availability and current rates."}
           </Reveal>
         </div>
 
@@ -58,23 +74,31 @@ export function Boxes() {
                 )}
               </div>
 
-              <p className="font-display relative mt-10 text-5xl font-light text-ink-900">
-                {box.price}
-                <span className="ml-2 font-sans text-xs tracking-wide text-ink-400">per box</span>
-              </p>
+              {inSeason ? (
+                <p className="font-display relative mt-10 text-5xl font-light text-ink-900">
+                  {box.price}
+                  <span className="ml-2 font-sans text-xs tracking-wide text-ink-400">per box</span>
+                </p>
+              ) : (
+                <p className="relative mt-10 text-sm font-medium text-ink-700">
+                  {inSeason === false ? "Out of season · ask for next-season rates" : "Ask for the current rate"}
+                </p>
+              )}
 
               <p className="relative mt-5 flex-1 leading-relaxed text-ink-500">{box.note}</p>
 
               <div className="relative mt-8">
                 <Button
                   href={whatsappLink(
-                    `Hi King of Fruits! I'd like the ${box.name} (${box.count}). Please confirm availability and delivery timing.`
+                    inSeason
+                      ? `Hi King of Fruits! I'm interested in the ${box.name} (${box.count}). Please confirm today's rate, availability and delivery timing.`
+                      : `Hi King of Fruits! I'm interested in the ${box.name} (${box.count}) for the next mango season. Please let me know when rates and availability are confirmed.`
                   )}
                   variant="ghost"
                   arrow
                   className="text-sm"
                 >
-                  Order this box
+                  {inSeason ? "Check this box" : "Ask about this box"}
                 </Button>
               </div>
             </Reveal>
