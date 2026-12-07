@@ -41,10 +41,10 @@ export function Delivery() {
             eyebrow="Same-day delivery"
             title={
               <>
-                From our store to your door, <em className="text-mango-400 italic">today.</em>
+                Same-day Alphonso delivery <em className="text-mango-400 italic">across Mumbai.</em>
               </>
             }
-            lead="Mumbai moves fast, and so do we. Three steps between you and a box of Alphonso."
+            lead="During the March to June season, order Hapus mangoes online in Mumbai. Orders placed before 2 pm qualify for same-day delivery to Andheri, Bandra, Juhu, Powai, Thane, Navi Mumbai, and more."
           />
 
           <ol className="mt-14 space-y-10">
@@ -75,7 +75,7 @@ export function Delivery() {
             />
 
             <p className="text-[11px] font-medium tracking-[0.2em] text-cream-300/70 uppercase">
-              Today's cutoff
+              In-season cutoff
             </p>
             <p className="font-display mt-3 text-5xl font-light text-cream-50 sm:text-6xl">
               Order by <span className="text-mango-400">{brand.orderCutoff}</span>
@@ -85,21 +85,25 @@ export function Delivery() {
               <span className="relative flex size-2.5 shrink-0">
                 <span
                   className={`animate-ping-soft absolute inline-flex size-full rounded-full ${
-                    cutoff.beforeCutoff ? "bg-leaf-300" : "bg-mango-400"
+                    cutoff?.beforeCutoff ? "bg-leaf-300" : cutoff ? "bg-mango-400" : "bg-cream-300"
                   }`}
                 />
                 <span
                   className={`relative inline-flex size-2.5 rounded-full ${
-                    cutoff.beforeCutoff ? "bg-leaf-300" : "bg-mango-400"
+                    cutoff?.beforeCutoff ? "bg-leaf-300" : cutoff ? "bg-mango-400" : "bg-cream-300"
                   }`}
                 />
               </span>
-              {cutoff.beforeCutoff ? (
-                <span>
-                  <span className="font-medium text-cream-50">{cutoff.label}</span> left for delivery today
-                </span>
+              {cutoff ? (
+                cutoff.beforeCutoff ? (
+                  <span>
+                    <span className="font-medium text-cream-50">{cutoff.label}</span> left for delivery today
+                  </span>
+                ) : (
+                  <span>Cutoff passed. Order now for first thing tomorrow.</span>
+                )
               ) : (
-                <span>Cutoff passed. Order now for first thing tomorrow.</span>
+                <span>During mango season, orders before {brand.orderCutoff} IST qualify for same-day delivery.</span>
               )}
             </div>
 

@@ -1,6 +1,7 @@
 import { Boxes } from "./components/Boxes";
 import { Delivery } from "./components/Delivery";
 import { Features } from "./components/Features";
+import { FAQ } from "./components/FAQ";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
@@ -20,6 +21,7 @@ export default function App() {
         <Story />
         <Boxes />
         <Delivery />
+        <FAQ />
         <Visit />
       </main>
       <Footer />

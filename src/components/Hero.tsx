@@ -1,17 +1,28 @@
-import logo from "@/assets/logo.webp";
+import { useEffect, useState } from "react";
 import { brand, whatsappLink } from "@/content";
 import { Button } from "./Button";
 import { LeafMark, WhatsAppIcon } from "./Icons";
 import { RotatingBadge } from "./RotatingBadge";
+const logo = "/logo.webp";
 
-function seasonLabel() {
+function currentSeasonLabel() {
   const month = new Date().getMonth(); // 0 = Jan
-  if (month >= 2 && month <= 5) return "In season now";
-  if (month === 1) return "Season opens in March";
-  return "Pre-orders open for March";
+  if (month >= 2 && month <= 5) return "Alphonso season in Mumbai";
+  if (month === 1) return "Season begins in March";
+  return "Next mango season begins in March";
 }
 
-const facts = ["Same-day delivery", "Naturally ripened", "Hand-picked Hapus"];
+function SeasonStatus() {
+  const [label, setLabel] = useState("Alphonso mangoes from the Konkan coast");
+
+  useEffect(() => {
+    setLabel(currentSeasonLabel());
+  }, []);
+
+  return <>{label}</>;
+}
+
+const facts = ["Same-day delivery in season", "Naturally ripened", "Hand-picked Hapus"];
 
 export function Hero() {
   return (
@@ -34,20 +45,21 @@ export function Hero() {
               <span className="animate-ping-soft absolute inline-flex size-full rounded-full bg-leaf-500" />
               <span className="relative inline-flex size-2 rounded-full bg-leaf-600" />
             </span>
-            {seasonLabel()}
+            <SeasonStatus />
             <span className="hidden text-cream-400 sm:inline">·</span>
             <span className="hidden sm:inline">{brand.area}</span>
           </p>
 
           <h1 className="font-display animate-fade-up mt-7 text-[2.9rem] leading-[1.02] font-light text-ink-900 [animation-delay:120ms] sm:text-6xl lg:text-[4.6rem]">
-            The king of fruits,
+            Fresh Alphonso mangoes
             <br />
-            <em className="font-normal text-mango-600 italic">delivered today.</em>
+            <em className="font-normal text-mango-600 italic">in Mumbai, delivered in season.</em>
           </h1>
 
           <p className="animate-fade-up mt-6 max-w-lg text-[17px] leading-relaxed text-ink-500 [animation-delay:240ms] sm:text-lg">
-            Hand-picked Alphonso mangoes from the Konkan coast, naturally ripened at our Jogeshwari
-            store and delivered anywhere in Mumbai, the same day you order.
+            Order fresh Alphonso, also known as Hapus, from Ratnagiri and Devgad. Naturally ripened in
+            hay and delivered across Mumbai during the March to June season. Message us to confirm
+            availability and delivery timing.
           </p>
 
           <div className="animate-fade-up mt-9 flex flex-wrap items-center gap-3 [animation-delay:360ms]">

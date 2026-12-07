@@ -68,7 +68,7 @@ export function Boxes() {
               <div className="relative mt-8">
                 <Button
                   href={whatsappLink(
-                    `Hi King of Fruits! I'd like to order the ${box.name} (${box.count}) for same-day delivery.`
+                    `Hi King of Fruits! I'd like the ${box.name} (${box.count}). Please confirm availability and delivery timing.`
                   )}
                   variant="ghost"
                   arrow

@@ -12,7 +12,7 @@ type Props = {
  * The text is stretched to the exact circumference so the ring is seamless.
  */
 export function RotatingBadge({
-  text = "Same-day delivery • Across Mumbai • ",
+  text = "Same-day delivery in season • Across Mumbai • ",
   className,
   href = "#delivery",
 }: Props) {
@@ -22,7 +22,7 @@ export function RotatingBadge({
   return (
     <a
       href={href}
-      aria-label="Same-day delivery across Mumbai, see how it works"
+      aria-label="Same-day delivery in mango season across Mumbai, see how it works"
       className={cn(
         "group relative block size-28 rounded-full bg-cream-50/80 shadow-[0_10px_30px_-12px_rgba(28,23,18,0.25)] ring-1 ring-cream-300/80 backdrop-blur-sm transition-transform duration-500 hover:scale-105 sm:size-32",
         className
