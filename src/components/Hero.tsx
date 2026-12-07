@@ -3,7 +3,7 @@ import { brand, whatsappLink } from "@/content";
 import { Button } from "./Button";
 import { LeafMark, WhatsAppIcon } from "./Icons";
 import { RotatingBadge } from "./RotatingBadge";
-const logo = "/logo.webp";
+import { KingLogo } from "./KingLogo";
 
 function currentSeasonLabel() {
   const month = new Date().getMonth(); // 0 = Jan
@@ -92,14 +92,16 @@ export function Hero() {
               aria-hidden="true"
               className="animate-blob-slow absolute inset-[16%] bg-mango-200/50 blur-2xl"
             />
-            <img
-              src={logo}
-              alt="King of Fruits: the word KING shaped like a mango with a green leaf"
-              width={1200}
-              height={906}
-              fetchPriority="high"
-              className="animate-float absolute inset-0 m-auto w-[84%] drop-shadow-[0_32px_40px_rgba(184,101,10,0.22)]"
-            />
+            <div className="animate-float absolute inset-[3%]">
+              <KingLogo
+                size={390}
+                variant="floating"
+                animate={false}
+                interactive3D
+                responsive
+                className="h-full w-full drop-shadow-[0_32px_40px_rgba(184,101,10,0.22)]"
+              />
+            </div>
             <RotatingBadge className="absolute top-[2%] left-0 sm:top-[4%] sm:left-[1%]" />
           </div>
         </div>
