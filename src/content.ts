@@ -5,23 +5,23 @@
 
 export const brand = {
   name: "King of Fruits",
-  area: "Jogeshwari, Mumbai",
+  area: "Jogeshwari West, Mumbai",
   // WhatsApp number in international format, digits only (country code + number).
-  whatsappNumber: "919876543210",
-  phoneDisplay: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
+  whatsappNumber: "918655115473",
+  phoneDisplay: "086551 15473",
+  phoneHref: "tel:+918655115473",
   email: "hello@kingoffruits.in",
   instagram: "https://instagram.com/",
-  addressLines: ["King of Fruits", "Jogeshwari, Mumbai", "Maharashtra, India"],
-  hours: [
-    { days: "Monday – Saturday", time: "8:00 am – 10:00 pm" },
-    { days: "Sunday", time: "9:00 am – 9:00 pm" },
+  addressLines: [
+    "Gala No. 20, Arb Heights",
+    "Hill Park Road, off Swami Vivekanand Road",
+    "Shastri Nagar, Jogeshwari West",
+    "Mumbai, Maharashtra 400102",
   ],
   orderCutoff: "2 pm",
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=King+of+Fruits+Alphonso+Mango+Jogeshwari+Mumbai",
-  // Replace the query with your exact address / plus code for a precise pin.
-  mapEmbedUrl: "https://www.google.com/maps?q=Jogeshwari,+Mumbai,+Maharashtra&z=14&output=embed",
+  mapsUrl: "https://share.google/RaRKDpfHSJE2HCuY7",
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=Gala+No.+20,+Arb+Heights,+Hill+Park+Road,+off+Swami+Vivekanand+Road,+Shastri+Nagar,+Jogeshwari+West,+Mumbai,+Maharashtra+400102&z=16&output=embed",
 };
 
 export const whatsappLink = (message?: string) => {
