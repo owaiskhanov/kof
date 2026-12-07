@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
-            <a href="#top" className="inline-flex items-center gap-3">
+            <a href="/" className="inline-flex items-center gap-3">
               <img src={logo} alt="" className="h-10 w-auto" />
               <span className="font-display text-xl text-ink-900">
                 King <span className="text-ink-400 italic">of</span> Fruits
@@ -26,11 +26,16 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5">
                 {navLinks.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} className="text-ink-700 transition-colors hover:text-mango-700">
+                    <a href={`/${link.href}`} className="text-ink-700 transition-colors hover:text-mango-700">
                       {link.label}
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href="/blog/" className="text-ink-700 transition-colors hover:text-mango-700">
+                    Blog
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
