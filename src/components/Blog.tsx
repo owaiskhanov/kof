@@ -110,7 +110,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
     publisher: {
       "@type": "Organization",
       name: "King of Fruits",
-      logo: { "@type": "ImageObject", url: `${CANONICAL_ORIGIN}/logo.webp` },
+      logo: { "@type": "ImageObject", url: `${CANONICAL_ORIGIN}/king-of-fruits-logo.webp` },
     },
     inLanguage: "en-IN",
   };
