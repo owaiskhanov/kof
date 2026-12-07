@@ -89,11 +89,12 @@
     .floating-note { animation:rise-in .8s .5s both; }
     .trust-item { transition:transform .28s ease,background .28s ease,border-radius .28s ease; }
     .trust-item:hover { transform:translateY(-5px); background:#fff9e8; border-radius:13px; }
+    .trust-icon svg { stroke-width:1.35; }
     .trust-icon { transition:transform .32s cubic-bezier(.2,.8,.2,1),color .25s,background .25s,box-shadow .25s; }
     .trust-item:hover .trust-icon { transform:rotate(-9deg) scale(1.14); color:#fff; background:var(--green); box-shadow:0 6px 15px #315c2e30; }
     .promise-card { transition:transform .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease; }
     .promise-card:hover { transform:translateY(-7px); background:#ffffff17; border-color:#f6d16e; box-shadow:0 14px 25px #14290d35; }
-    .promise-card .card-icon { width:34px;height:34px; fill:none; stroke:#f6d16e; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .3s; }
+    .promise-card .card-icon { width:34px;height:34px; fill:none; stroke:#f6d16e; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .3s; }
     .promise-card:hover .card-icon { transform:rotate(-8deg) scale(1.18); filter:drop-shadow(0 0 7px #f6d16e88); }
     .button.primary { position:relative; isolation:isolate; overflow:hidden; }
     .button.primary:before { content:''; position:absolute; inset:-30% auto -30% -45%; width:35%; transform:skewX(-22deg); background:linear-gradient(90deg,transparent,#ffffffa8,transparent); transition:left .65s ease; z-index:-1; }
@@ -154,7 +155,7 @@
         </div>
         <div class="hero-visual" aria-label="Fresh Alphonso mango">
           <div class="halo"></div>
-          <img class="hero-fruit" src="public/alphonso-mango.png" alt="A ripe Alphonso mango and a fresh-cut mango cheek" />
+          <img class="hero-fruit" src="public/alphonso-mango.png?v=3" alt="A ripe Alphonso mango and a fresh-cut mango cheek" />
           <div class="fruit-badge">A little more<br>care in every<br>mango</div>
           <div class="floating-note"><b>Alphonso season</b><small>Made for the mango moments</small></div>
         </div>
@@ -165,7 +166,7 @@
         <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/><path d="M8 10h.01M16 10h.01"/></svg></span><span><b>Rooted in India</b><small>Better fruit choices, closer to home</small></span></div>
       </div>
       <section class="story" id="story">
-        <div class="story-art"><img src="public/alphonso-mango.png" alt="Golden Alphonso mangoes" /><span class="art-caption">The fruit we grew up loving</span></div>
+        <div class="story-art"><img src="public/alphonso-mango.png?v=3" alt="Golden Alphonso mangoes" /><span class="art-caption">The fruit we grew up loving</span></div>
         <div>
           <div class="kicker">The reason we began</div>
           <h2>Why should pure fruit feel out of reach?</h2>
@@ -182,7 +183,7 @@
         <p>We’re working to keep our mangoes pure while keeping them competitively priced for Indian households. We may cost a little more than the market, but we believe the care behind your fruit is worth being transparent about.</p>
         <div class="promise-grid">
           <article class="promise-card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5C12 3.6 5.2 6.1 4 12.1c-.7 3.4 1.9 6.1 5.1 5.5 6.4-1.2 10.6-7.5 11.4-14.1Z"/><path d="M3.5 21c2.7-5.6 6.3-9 11.3-11.8M11 16.3l-.2-4.8m4.7 1.1 3.7-.6"/></svg><b>Care over shortcuts</b><small>Our aim is to offer mangoes without carbide-ripening shortcuts. We want every choice we make to honour the fruit and the people who eat it.</small></article>
-          <article class="promise-card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.8 8l5.8.9-4.2 4.1 1 5.8-5.4-2.7-5.3 2.7 1-5.8-4.3-4.1 5.9-.9z"/><path d="M12 6.2v5.7l3.5 1.8"/></svg><b>A fair premium</b><small>Our target is around ₹100–₹200 more per dozen than the market price, not an unexplained luxury markup.</small></article>
+          <article class="promise-card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 7h7M9 10h7m-1.2-3c0 2-1.2 3.4-3.2 3.4H9l6.2 6.6"/></svg><b>A fair premium</b><small>Our target is around ₹100–₹200 more per dozen than the market price, not an unexplained luxury markup.</small></article>
           <article class="promise-card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8.5-4.9-8.5-11a4.8 4.8 0 0 1 8.5-3 4.8 4.8 0 0 1 8.5 3C20.5 15.1 12 20 12 20Z"/><path d="m8.5 11.5 2.2 2.2 4.8-5"/></svg><b>One step at a time</b><small>Better fruit choices are one way to care for our health and reduce avoidable contamination, starting with the mango.</small></article>
         </div>
         <p class="price-note">Prices vary by variety, harvest, and location. We’ll share the final price and sourcing details when the seasonal range is available.</p>
