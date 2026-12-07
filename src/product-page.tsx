@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Check, Heart, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
 import DepotOrderButton from '@/components/ui/depot-order-button';
@@ -6,6 +6,30 @@ import DepotOrderButton from '@/components/ui/depot-order-button';
 export default function ProductPage() {
   const [wishlisted, setWishlisted] = useState(false);
   const [orderNote, setOrderNote] = useState('');
+  const [activeGallery, setActiveGallery] = useState(0);
+  const galleryScroll = useRef({ y: 0, distance: 0 });
+  const gallery = [
+    { src: '/alphonso-mango-product-cutout.png', alt: 'Whole and cut golden Alphonso mangoes' },
+    { src: '/alphonso-mango-orchard.png', alt: 'A cluster of golden Alphonso mangoes with green leaves' },
+    { src: '/alphonso-mango-cut.png', alt: 'A ripe Alphonso mango cut open to show its golden flesh' },
+  ];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      const delta = y - galleryScroll.current.y;
+      galleryScroll.current.y = y;
+      galleryScroll.current.distance += delta;
+      if (Math.abs(galleryScroll.current.distance) >= 140) {
+        const direction = galleryScroll.current.distance > 0 ? 1 : -1;
+        setActiveGallery((current) => (current + direction + gallery.length) % gallery.length);
+        galleryScroll.current.distance = 0;
+      }
+    };
+    galleryScroll.current.y = window.scrollY;
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <main className="page-shell">
@@ -29,7 +53,8 @@ export default function ProductPage() {
           <div className="fruit-orbit orbit-two" />
           <span className="fruit-spark spark-a"><Sparkles size={19} strokeWidth={1.3} /></span>
           <span className="fruit-spark spark-b"><Sparkles size={14} strokeWidth={1.3} /></span>
-          <img className="mango-photo" src="/alphonso-mango-product-cutout.png" alt="A golden Alphonso mango, a ripe whole mango and a cut mango cheek" />
+          <img key={gallery[activeGallery].src} className="mango-photo" src={gallery[activeGallery].src} alt={gallery[activeGallery].alt} />
+          <div className="gallery-dots" role="group" aria-label="Mango photos">{gallery.map((image, index) => <button key={image.src} type="button" className={activeGallery === index ? 'active' : ''} aria-label={`Show mango image ${index + 1}`} aria-pressed={activeGallery === index} onClick={() => setActiveGallery(index)} />)}</div>
           <div className="fruit-caption"><span className="caption-mark"><Leaf size={14} strokeWidth={1.6} /></span> Grown in India. Loved everywhere.</div>
         </div>
 
@@ -44,9 +69,11 @@ export default function ProductPage() {
           <p className="price-explainer">Around ₹100–₹200 above local market prices. Availability may vary by harvest and location.</p>
 
           <div className="product-points" aria-label="Product details">
-            <div className="point"><span className="point-icon"><ShieldCheck size={17} strokeWidth={1.5} /></span><span><b>Purity comes first</b><small>Our promise is to keep mangoes pure, without carbide shortcuts.</small></span></div>
-            <div className="point"><span className="point-icon"><Leaf size={17} strokeWidth={1.5} /></span><span><b>Alphonso, chosen with care</b><small>Celebrating the flavour and fragrance of India's favourite mango.</small></span></div>
-            <div className="point"><span className="point-icon"><Heart size={17} strokeWidth={1.5} /></span><span><b>Fair value for Indian homes</b><small>Premium fruit should not feel out of reach.</small></span></div>
+            {[
+              { title: 'Purity comes first', text: 'Our promise is to keep mangoes pure, without carbide shortcuts.', icon: <ShieldCheck size={17} strokeWidth={1.5} /> },
+              { title: 'Alphonso, chosen with care', text: "Celebrating the flavour and fragrance of India's favourite mango.", icon: <Leaf size={17} strokeWidth={1.5} /> },
+              { title: 'Fair value for Indian homes', text: 'Premium fruit should not feel out of reach.', icon: <Heart size={17} strokeWidth={1.5} /> },
+            ].map((item, index) => <button className={`point gallery-accordion ${activeGallery === index ? 'is-active' : ''}`} key={item.title} type="button" aria-expanded={activeGallery === index} onClick={() => setActiveGallery(index)}><span className="point-icon">{item.icon}</span><span><b>{item.title}</b><small>{item.text}</small></span><ArrowDown className="accordion-arrow" size={14} /></button>)}
           </div>
 
           <div className="order-row">

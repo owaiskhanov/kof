@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Check, Heart, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, Heart, Leaf, ShieldCheck } from 'lucide-react';
 
 const journey = [
   {
@@ -45,13 +45,7 @@ export default function LandingPage() {
             <div className="landing-actions"><Link className="landing-cta" to="/product">Discover Alphonso <ArrowRight size={16} /></Link><a className="story-cta" href="#farm-to-warehouse">From farm to warehouse <ArrowDown size={14} /></a></div>
             <div className="landing-proof"><span><Check size={13} /></span> Purity first <i /> Fair value <i /> Rooted in India</div>
           </div>
-          <Link to="/product" className="landing-fruit-card" aria-label="Explore Alphonso mangoes">
-            <div className="fruit-card-top"><span>INDIAN MANGOES, WITH CARE</span><span className="fruit-card-icon"><ArrowRight size={15} /></span></div>
-            <div className="landing-fruit-halo" />
-            <img className="hero-mango-art" src="/alphonso-mango-hero.png" alt="Fresh Indian Alphonso mangoes" />
-            <div className="fruit-card-bottom"><span><b>Alphonso</b><small>India's golden mango</small></span><span className="fruit-card-price">₹1,200 <small>/ dozen</small></span></div>
-            <div className="landing-sticker"><Sparkles size={15} /><span>Picked with<br />care</span></div>
-          </Link>
+
         </div>
         <a className="hero-scroll" href="#farm-to-warehouse"><span /> Scroll to explore</a>
       </section>
