@@ -40,7 +40,7 @@ export default function LandingPage() {
         <div className="landing-hero-inner">
           <div className="landing-copy">
             <div className="landing-eyebrow"><span /> A better mango story</div>
-            <h1>Pure mangoes.<br /><em>For India.</em></h1>
+            <h1><span>Pure mangoes.</span><em>For India.</em></h1>
             <p>Indian families deserve fruit they can feel good about, without purity becoming a privilege. We are here to make a more thoughtful mango choice accessible at a fair, honest price.</p>
             <div className="landing-actions"><Link className="landing-cta" to="/product">Discover Alphonso <ArrowRight size={16} /></Link><a className="story-cta" href="#farm-to-warehouse">From farm to warehouse <ArrowDown size={14} /></a></div>
             <div className="landing-proof"><span><Check size={13} /></span> Purity first <i /> Fair value <i /> Rooted in India</div>
