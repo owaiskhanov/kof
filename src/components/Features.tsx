@@ -14,7 +14,7 @@ export function Features() {
               <em className="text-mango-600 italic whitespace-nowrap">the king.</em>
             </>
           }
-          lead="Saffron flesh, no fibre, and a fragrance that fills the room before you've cut it open. We only sell Alphonso — and only when it's at its best."
+          lead="Saffron flesh, no fibre, and a fragrance that fills the room before you've cut it open. We only sell Alphonso, and only when it's at its best."
         />
 
         <div className="mt-16 grid gap-12 md:grid-cols-3 md:gap-10">

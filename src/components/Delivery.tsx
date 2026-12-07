@@ -99,7 +99,7 @@ export function Delivery() {
                   <span className="font-medium text-cream-50">{cutoff.label}</span> left for delivery today
                 </span>
               ) : (
-                <span>Cutoff passed — order now for first thing tomorrow</span>
+                <span>Cutoff passed. Order now for first thing tomorrow.</span>
               )}
             </div>
 
