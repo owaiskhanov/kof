@@ -1,4 +1,4 @@
-# King of Fruits — Brand & Problem Brief
+# King of Fruits: Brand & Problem Brief
 
 ## Brand
 - **Brand name:** King of Fruits
