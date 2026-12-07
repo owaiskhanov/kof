@@ -1,6 +1,7 @@
 import { brand, whatsappLink } from "@/content";
 import { Button } from "./Button";
 import { PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
+import { PinCodeDirections } from "./PinCodeDirections";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -58,6 +59,8 @@ export function Visit() {
                     </a>
                   </div>
                 </div>
+
+                <PinCodeDirections />
               </div>
 
               <div className="flex flex-wrap gap-3">
