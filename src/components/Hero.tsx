@@ -90,7 +90,7 @@ export function Hero() {
             />
             <div
               aria-hidden="true"
-              className="animate-blob-slow absolute inset-[16%] bg-mango-300/55 blur-2xl"
+              className="animate-blob-slow absolute inset-[16%] bg-[#1B5E20]/55 blur-2xl"
             />
             <div className="animate-float absolute inset-[3%]">
               <KingLogo
