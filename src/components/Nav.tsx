@@ -33,7 +33,7 @@ export function Nav() {
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
-        <a href="#top" className="group flex items-center gap-3" aria-label={`${brand.name}, home`}>
+        <a href="/" className="group flex items-center gap-3" aria-label={`${brand.name}, home`}>
           <img
             src={logo}
             alt=""
@@ -48,7 +48,7 @@ export function Nav() {
           {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={`/${link.href}`}
               className="relative text-sm text-ink-500 transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-mango-600 after:transition-transform after:duration-300 after:ease-out hover:text-ink-900 hover:after:origin-left hover:after:scale-x-100"
             >
               {link.label}
@@ -91,7 +91,7 @@ export function Nav() {
             {navLinks.map((link, i) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={`/${link.href}`}
                 onClick={() => setOpen(false)}
                 style={{ transitionDelay: open ? `${80 + i * 50}ms` : "0ms" }}
                 className={cn(
