@@ -37,10 +37,10 @@ export default function ProductPage() {
           <h1 id="product-title">Aam ka<br /><em>Alphonso.</em></h1>
           <p className="product-subtitle">The golden mango, with a promise worth tasting.</p>
           <div className="price-row">
-            <div className="price-lockup"><span className="rupee">₹</span><strong>100–200</strong><span className="unit">extra / dozen</span></div>
-            <span className="price-tag">FAIR PREMIUM</span>
+            <div className="price-lockup"><span className="rupee">₹</span><strong>1,200</strong><span className="unit">/ dozen</span></div>
+            <span className="price-tag">PER DOZEN</span>
           </div>
-          <p className="price-explainer">A little more than the local market price, for a lot more peace of mind. Final price varies with harvest and location.</p>
+          <p className="price-explainer">Around ₹100–₹200 above local market prices. Availability may vary by harvest and location.</p>
 
           <div className="product-points" aria-label="Product details">
             <div className="point"><span className="point-icon"><ShieldCheck size={17} strokeWidth={1.5} /></span><span><b>Purity comes first</b><small>Our promise is to keep mangoes pure, without carbide shortcuts.</small></span></div>
