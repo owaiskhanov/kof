@@ -1,6 +1,6 @@
 import { brand, whatsappLink } from "@/content";
 import { Button } from "./Button";
-import { ClockIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
+import { PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -10,13 +10,13 @@ export function Visit() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           align="center"
-          eyebrow="Visit the store"
+          eyebrow="Warehouse location"
           title={
             <>
-              Or come and <em className="text-mango-600 italic">pick your own.</em>
+              Find us in <em className="text-mango-600 italic">Jogeshwari West.</em>
             </>
           }
-          lead="We're in Jogeshwari, and the shutters are up every day of the season. Smell them, squeeze them gently, take home the ones you like."
+          lead="Our warehouse is in Shastri Nagar, Jogeshwari West. Call or message us to confirm availability before visiting."
         />
 
         <Reveal delay={160} className="mt-14">
@@ -30,7 +30,7 @@ export function Visit() {
                   </span>
                   <div>
                     <p className="text-[11px] font-medium tracking-[0.18em] text-ink-400 uppercase">
-                      Address
+                      Warehouse address
                     </p>
                     <address className="font-display mt-1.5 text-lg leading-snug text-ink-900 not-italic">
                       {brand.addressLines.map((line) => (
@@ -39,25 +39,6 @@ export function Visit() {
                         </span>
                       ))}
                     </address>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-leaf-100 text-leaf-700">
-                    <ClockIcon className="size-5" />
-                  </span>
-                  <div className="flex-1">
-                    <p className="text-[11px] font-medium tracking-[0.18em] text-ink-400 uppercase">
-                      Hours
-                    </p>
-                    <dl className="mt-1.5 space-y-1">
-                      {brand.hours.map((h) => (
-                        <div key={h.days} className="flex items-baseline justify-between gap-6 text-ink-900">
-                          <dt className="font-display text-lg">{h.days}</dt>
-                          <dd className="text-sm text-ink-500 tabular-nums">{h.time}</dd>
-                        </div>
-                      ))}
-                    </dl>
                   </div>
                 </div>
 
@@ -101,11 +82,11 @@ export function Visit() {
                   </span>
                 </span>
                 <p className="font-display absolute bottom-16 text-lg text-ink-500 italic sm:bottom-20">
-                  Jogeshwari, Mumbai
+                  Jogeshwari West, Mumbai
                 </p>
               </div>
               <iframe
-                title="Map of King of Fruits, Jogeshwari, Mumbai"
+                title="Map to the King of Fruits warehouse in Jogeshwari West, Mumbai"
                 src={brand.mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -123,7 +104,7 @@ export function Visit() {
                 className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-cream-50/90 px-4 py-2 text-xs font-medium text-ink-900 shadow-sm ring-1 ring-cream-300 backdrop-blur-sm transition-colors hover:bg-ink-900 hover:text-cream-50"
               >
                 <PinIcon className="size-3.5" />
-                Jogeshwari, Mumbai
+                Jogeshwari West, Mumbai
               </a>
             </div>
           </div>
