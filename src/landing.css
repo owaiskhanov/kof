@@ -87,3 +87,29 @@
 .hero-backdrop{background-position:center 52%;}
 @media(max-width:900px){.landing-hero-inner{grid-template-columns:minmax(0,640px) 1fr}.landing-copy h1{font-size:clamp(44px,6.7vw,64px)}}
 @media(max-width:620px){.hero-backdrop{background-position:58% center}.landing-hero-inner{grid-template-columns:1fr}.landing-copy{max-width:100%}}
+
+/* Quiet botanical polish: warm hairline borders, responsive lift, and gentle motion. */
+:where(a,button,[tabindex]):focus-visible{outline:2px solid #537a43;outline-offset:4px;border-radius:8px}
+.landing-nav a:focus-visible,.landing-footer a:focus-visible,.landing-actions a:focus-visible{outline-color:#9fc182;outline-offset:5px}
+.landing-cta{border:1px solid #b88a2330;transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background-color .24s}
+.landing-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px #090d0928,0 0 0 3px #f1c64c24}
+.landing-cta:active{transform:translateY(0) scale(.985)}
+.landing-values{border:1px solid #dfc77a62}
+.landing-values article{border-radius:13px;transition:transform .24s cubic-bezier(.2,.8,.2,1),background-color .24s,box-shadow .24s}
+.landing-values article:hover{transform:translateY(-3px);background:#fff9e9;box-shadow:0 8px 18px #6d53110d}
+.journey-card{border:1px solid #d8bf7150;box-shadow:0 8px 24px #4c3b170b;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
+.journey-card:hover{transform:translateY(-3px);border-color:#c9a747aa;box-shadow:0 14px 29px #4c3b1718}
+.journey-image img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .3s}
+.journey-card:hover .journey-image img{transform:scale(1.025);filter:saturate(1.04)}
+.journey-tag,.journey-number{transition:transform .25s,color .25s}
+.journey-card:hover .journey-tag{transform:translateX(2px);color:#ffe7a0}
+.story-product-link,.promise-shop-link,.landing-nav nav>a,.landing-footer a{transition:color .22s,gap .22s,transform .22s,box-shadow .22s}
+.landing-copy{animation:copy-arrive .8s .08s both cubic-bezier(.2,.8,.2,1)}
+.landing-cta{animation:button-arrive .7s .32s both cubic-bezier(.2,.8,.2,1)}
+.hero-backdrop{animation:hero-image-in 1.35s ease both,hero-slow-drift 26s 1.35s ease-in-out infinite alternate}
+.landing-brand img{transition:transform .28s,filter .28s}
+.landing-brand:hover img{transform:scale(1.045) rotate(-2deg);filter:drop-shadow(0 3px 5px #29441d36)}
+@keyframes copy-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes button-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-slow-drift{from{transform:scale(1)}to{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.hero-backdrop,.landing-copy,.landing-cta{animation:none!important}.landing-cta,.journey-card,.journey-image img,.landing-values article{transition:none!important}}
