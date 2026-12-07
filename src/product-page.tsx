@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Check, Heart, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
 import DepotOrderButton from '@/components/ui/depot-order-button';
@@ -7,11 +7,29 @@ export default function ProductPage() {
   const [wishlisted, setWishlisted] = useState(false);
   const [orderNote, setOrderNote] = useState('');
   const [activeGallery, setActiveGallery] = useState(0);
+  const galleryScroll = useRef({ y: 0, distance: 0 });
   const gallery = [
     { src: '/alphonso-mango-product-cutout.png', alt: 'Whole and cut golden Alphonso mangoes' },
-    { src: '/alphonso-mango-orchard.jpg', alt: 'Golden Alphonso mangoes growing among orchard leaves' },
-    { src: '/alphonso-mango-cut.jpg', alt: 'Ripe Alphonso mango cut open with juicy golden flesh' },
+    { src: '/alphonso-mango-orchard.png', alt: 'A cluster of golden Alphonso mangoes with green leaves' },
+    { src: '/alphonso-mango-cut.png', alt: 'A ripe Alphonso mango cut open to show its golden flesh' },
   ];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      const delta = y - galleryScroll.current.y;
+      galleryScroll.current.y = y;
+      galleryScroll.current.distance += delta;
+      if (Math.abs(galleryScroll.current.distance) >= 140) {
+        const direction = galleryScroll.current.distance > 0 ? 1 : -1;
+        setActiveGallery((current) => (current + direction + gallery.length) % gallery.length);
+        galleryScroll.current.distance = 0;
+      }
+    };
+    galleryScroll.current.y = window.scrollY;
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <main className="page-shell">
