@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { brand, whatsappLink } from "@/content";
 import { Button } from "./Button";
 import { LeafMark, WhatsAppIcon } from "./Icons";
-import { HeroKing3D } from "./HeroKing3D";
 
 function currentSeasonLabel() {
   const month = new Date().getMonth(); // 0 = Jan
@@ -23,10 +22,37 @@ function SeasonStatus() {
 }
 
 const facts = ["Same-day delivery in season", "Naturally ripened", "Hand-picked Hapus"];
+const LazyHeroKing3D = lazy(() =>
+  import("./HeroKing3D").then(({ HeroKing3D }) => ({ default: HeroKing3D })),
+);
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [load3D, setLoad3D] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (!("IntersectionObserver" in window)) {
+      setLoad3D(true);
+      return;
+    }
+    let loadTimer: number | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        // Let the copy and static logo paint before fetching/initializing Three.js.
+        loadTimer = window.setTimeout(() => setLoad3D(true), 180);
+      }
+    }, { rootMargin: "120px" });
+    observer.observe(stage);
+    return () => {
+      observer.disconnect();
+      if (loadTimer !== undefined) window.clearTimeout(loadTimer);
+    };
+  }, []);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -145,7 +171,15 @@ export function Hero() {
               style={{ opacity: prefersReducedMotion ? 1 : ringsOpacity }}
               className="absolute inset-[18%] hidden rounded-full border border-ink-900/[0.07] sm:block"
             />
-            <HeroKing3D className="absolute inset-0" exitProgress={scrollYProgress} />
+            <div ref={stageRef} className="absolute inset-0">
+              {load3D ? (
+                <Suspense fallback={<img src="/king-of-fruits-logo.webp" alt="King of Fruits" className="h-full w-full object-contain" />}>
+                  <LazyHeroKing3D className="absolute inset-0" exitProgress={scrollYProgress} />
+                </Suspense>
+              ) : (
+                <img src="/king-of-fruits-logo.webp" alt="King of Fruits" className="h-full w-full object-contain" />
+              )}
+            </div>
 
             <motion.div style={{ opacity: prefersReducedMotion ? 1 : labelsOpacity }} className="pointer-events-none absolute left-[1%] top-[14%] hidden rounded-full border border-ink-900/[0.08] bg-cream-50/90 px-3 py-1.5 font-mono text-[11px] text-ink-800 shadow-[0_10px_24px_-12px_rgba(24,32,22,0.35)] sm:block">
               Ratnagiri · Devgad
