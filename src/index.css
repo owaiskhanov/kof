@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-linen: #FAF7F2;
+  --color-straw: #F2ECE1;
+  --color-parchment: #FDFBF7;
+  --color-ink: #182016;
+  --color-olive: #596254;
+  --color-sage: #868E80;
+  --color-saffron: #D97706;
+  --color-gold: #F59E0B;
+  --color-orchard: #1E3A1E;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #FAF7F2;
+  color: #182016;
+}
+
+body {
+  background-color: #FAF7F2;
+  color: #182016;
+  overflow-x: clip;
+}
+
+/* Subtle raw linen paper grain */
+.paper-grain {
+  background-image: radial-gradient(rgba(24, 32, 22, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* ---------------------------------------------------------------
+   Keyframes
+   --------------------------------------------------------------- */
+@keyframes kof-crate-spin {
+  from { transform: rotateX(-24deg) rotateY(0deg); }
+  to   { transform: rotateX(-24deg) rotateY(360deg); }
+}
+
+@keyframes kof-travel {
+  from { left: 0%; }
+  to   { left: 100%; }
+}
+
+@keyframes kof-slide-in {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes kof-pop-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(18px) rotateX(10deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0) scale(1);
+  }
+}
+
+@keyframes kof-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------
+   Motion utilities
+   --------------------------------------------------------------- */
+.kof-crate    { animation: kof-crate-spin 16s linear infinite; }
+.kof-travel   { animation: kof-travel 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.kof-slide-in { animation: kof-slide-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.kof-pop-in   { animation: kof-pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.kof-fade-in  { animation: kof-fade-in 0.3s ease both; }
+
+/* Logo flips like a coin in 3D when its row is hovered */
+.kof-coin-wrap {
+  perspective: 600px;
+}
+.kof-coin {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.kof-coin-wrap:hover .kof-coin {
+  transform: rotateY(360deg);
+}
+
+/* Nav link with an underline that draws in */
+.kof-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+.kof-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  background: #b45309;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kof-link:hover {
+  color: #182016;
+}
+.kof-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------------------------------------------------------------
+   Reduced motion
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kof-travel,
+  .kof-slide-in,
+  .kof-pop-in,
+  .kof-fade-in {
+    animation: none;
+  }
+  .kof-crate {
+    animation: none;
+    transform: rotateX(-24deg) rotateY(-32deg);
+  }
+  .kof-travel {
+    left: 50%;
+  }
+  .kof-coin-wrap:hover .kof-coin {
+    transform: none;
+  }
+}
