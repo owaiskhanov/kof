@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { brand, whatsappLink } from "@/content";
 import { Button } from "./Button";
 import { LeafMark, WhatsAppIcon } from "./Icons";
+import { HeroKing3D } from "./HeroKing3D";
 
 function currentSeasonLabel() {
   const month = new Date().getMonth(); // 0 = Jan
@@ -90,29 +91,34 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Product image */}
+        {/* Interactive KING mark with the orchard-stage details from the standalone concept. */}
         <div className="animate-fade-in order-1 mx-auto w-full max-w-[22rem] [animation-delay:150ms] sm:max-w-[28rem] lg:order-2 lg:max-w-[34rem]">
-          <div className="relative isolate aspect-[3/2]">
+          <div className="relative mx-auto aspect-square w-full">
             <div
               aria-hidden="true"
-              className="animate-blob absolute inset-[12%] -z-10 rounded-[48%] bg-linear-to-br from-mango-100/80 via-cream-200/75 to-leaf-100/80 blur-sm"
+              className="absolute inset-[15%] rounded-full bg-[radial-gradient(circle,rgba(255,200,70,0.48)_0%,rgba(255,200,70,0.13)_54%,transparent_74%)] blur-2xl"
             />
-            <picture className="block h-full w-full">
-              <source
-                type="image/webp"
-                srcSet="/premium-mango-box-768.webp 768w, /premium-mango-box-1200.webp 1200w, /premium-mango-box-1536.webp 1536w"
-                sizes="(min-width: 1024px) 544px, (min-width: 640px) 448px, calc(100vw - 3rem)"
-              />
-              <img
-                src="/premium-mango-box-cutout.png"
-                alt="Premium King of Fruits mango box with fresh Alphonso mangoes"
-                width={1536}
-                height={1024}
-                fetchPriority="high"
-                decoding="async"
-                className="h-full w-full object-contain drop-shadow-[0_28px_28px_rgba(89,54,18,0.2)]"
-              />
-            </picture>
+            <div
+              aria-hidden="true"
+              className="animate-rotate-slow absolute inset-[7%] rounded-full border border-dashed border-ink-900/15 motion-reduce:animate-none"
+            >
+              <span className="absolute left-1/2 top-[-5px] size-2.5 -translate-x-1/2 rounded-full bg-mango-500 shadow-[0_0_14px_rgba(245,158,11,0.65)]" />
+            </div>
+            <div
+              aria-hidden="true"
+              className="absolute inset-[18%] rounded-full border border-ink-900/[0.07]"
+            />
+            <HeroKing3D />
+
+            <div className="pointer-events-none absolute left-[1%] top-[14%] hidden rounded-full border border-ink-900/[0.08] bg-cream-50/90 px-3 py-1.5 font-mono text-[11px] text-ink-800 shadow-[0_10px_24px_-12px_rgba(24,32,22,0.35)] sm:block">
+              Ratnagiri · Devgad
+            </div>
+            <div className="pointer-events-none absolute right-[-1%] top-[32%] hidden rounded-full bg-ink-900 px-3 py-1.5 font-mono text-[11px] text-mango-100 shadow-[0_10px_24px_-12px_rgba(24,32,22,0.45)] sm:block">
+              Naturally hay-ripened
+            </div>
+            <div className="pointer-events-none absolute bottom-[14%] left-[4%] hidden rounded-full border border-leaf-600/20 bg-leaf-100/90 px-3 py-1.5 font-mono text-[11px] text-leaf-700 shadow-[0_10px_24px_-12px_rgba(24,32,22,0.28)] sm:block">
+              Seasonal · Mumbai
+            </div>
           </div>
         </div>
       </div>
