@@ -2,7 +2,7 @@ import React from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 /* ------------------------------------------------------------------ */
-/* Reveal — fades and swings content into place as it scrolls into view */
+/* Reveal: fades and swings content into place as it scrolls into view */
 /* ------------------------------------------------------------------ */
 interface RevealProps {
   children: React.ReactNode;
@@ -36,7 +36,7 @@ export const Reveal: React.FC<RevealProps> = ({
 );
 
 /* ------------------------------------------------------------------ */
-/* Crate3D — CSS-only wooden mango peti. Used as the fallback when the  */
+/* Crate3D: CSS-only wooden mango peti. Used as the fallback when the  */
 /* WebGL crate (RealisticCrate3D) cannot start on a device.             */
 /* ------------------------------------------------------------------ */
 const WOOD =
@@ -149,7 +149,7 @@ export const Crate3D: React.FC<{ pieces: number }> = ({ pieces }) => {
 };
 
 /* ------------------------------------------------------------------ */
-/* ScrollProgress — thin mango-coloured bar that fills as you scroll    */
+/* ScrollProgress: thin mango-coloured bar that fills as you scroll    */
 /* ------------------------------------------------------------------ */
 export const ScrollProgress: React.FC = () => {
   const { scrollYProgress } = useScroll();

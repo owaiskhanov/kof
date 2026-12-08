@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KING OF FRUITS — SINGLE-FILE 3D MANGO HERO
+ * KING OF FRUITS: SINGLE-FILE 3D MANGO HERO
  * ============================================================================
  *
  * Everything for the hero lives in this one file:
