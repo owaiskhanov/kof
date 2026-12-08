@@ -50,6 +50,12 @@ export function App() {
     handleAddBox(box, selectedRipeness);
   };
 
+  const handleAddBoxAndOpenDrawer = (box: HarvestBox, ripeness: RipenessId) => {
+    handleAddBox(box, ripeness);
+    // Let the button's "Added" confirmation register before the cart slides in.
+    window.setTimeout(() => setDrawerOpen(true), 260);
+  };
+
   const handleSelectPincodeAndOrder = (pin: string) => {
     setPincode(pin);
     setFulfilmentMode("delivery");
@@ -86,7 +92,7 @@ export function App() {
         <MidSection
           selectedRipeness={selectedRipeness}
           onChangeRipeness={setSelectedRipeness}
-          onAddBox={handleAddBox}
+          onAddBox={handleAddBoxAndOpenDrawer}
           onSelectPincode={handleSelectPincodeAndOrder}
           onSchedulePickup={handleSchedulePickup}
         />
