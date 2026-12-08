@@ -57,7 +57,6 @@ const HeroMango3D = lazy(() => import("./HeroMango3D"));
 
 
 const MANGO_HERO_STYLES = `
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap");
 
 .mh-hero {
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
