@@ -1053,32 +1053,35 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
               initial={animateIntro ? { opacity: 0, y: 20 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
-              className="grid max-w-lg grid-cols-1 gap-3 border-t border-[#182016]/[0.08] pt-5 sm:grid-cols-3 sm:gap-4 sm:pt-6"
+              className="grid max-w-lg grid-cols-3 items-start gap-x-2 border-t border-[#182016]/[0.08] pt-4 sm:gap-4 sm:pt-6"
             >
-              <div>
-                <p className="flex items-center gap-1.5 font-mono text-[12.5px] font-medium text-[#182016]">
-                  <ShieldCheck className="h-4 w-4 text-[#1E3A1E]" />
+              <div className="min-w-0">
+                <ShieldCheck className="h-4 w-4 text-[#1E3A1E] sm:hidden" />
+                <p className="mt-1 flex items-center gap-1 whitespace-nowrap font-mono text-[9.5px] font-medium leading-tight text-[#182016] sm:mt-0 sm:gap-1.5 sm:text-[12.5px]">
+                  <ShieldCheck className="hidden h-4 w-4 shrink-0 text-[#1E3A1E] sm:block" />
                   Zero Carbide
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#6E7768]">
+                <p className="mt-1 text-[9px] leading-[1.35] text-[#6E7768] sm:mt-0.5 sm:text-[12px]">
                   100% natural hay-ripened
                 </p>
               </div>
-              <div className="sm:border-l sm:border-[#182016]/[0.08] sm:pl-4">
-                <p className="flex items-center gap-1.5 font-mono text-[12.5px] font-medium text-[#182016]">
-                  <Truck className="h-4 w-4 text-[#B45309]" />
+              <div className="min-w-0 sm:border-l sm:border-[#182016]/[0.08] sm:pl-4">
+                <Truck className="h-4 w-4 text-[#B45309] sm:hidden" />
+                <p className="mt-1 flex items-center gap-1 whitespace-nowrap font-mono text-[9.5px] font-medium leading-tight text-[#182016] sm:mt-0 sm:gap-1.5 sm:text-[12.5px]">
+                  <Truck className="hidden h-4 w-4 shrink-0 text-[#B45309] sm:block" />
                   Same-Day
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#6E7768]">
+                <p className="mt-1 text-[9px] leading-[1.35] text-[#6E7768] sm:mt-0.5 sm:text-[12px]">
                   Ask about your PIN
                 </p>
               </div>
-              <div className="sm:border-l sm:border-[#182016]/[0.08] sm:pl-4">
-                <p className="flex items-center gap-1.5 font-mono text-[12.5px] font-medium text-[#182016]">
-                  <MapPin className="h-4 w-4 text-[#182016]" />
+              <div className="min-w-0 sm:border-l sm:border-[#182016]/[0.08] sm:pl-4">
+                <MapPin className="h-4 w-4 text-[#182016] sm:hidden" />
+                <p className="mt-1 flex items-center gap-1 whitespace-nowrap font-mono text-[9.5px] font-medium leading-tight text-[#182016] sm:mt-0 sm:gap-1.5 sm:text-[12.5px]">
+                  <MapPin className="hidden h-4 w-4 shrink-0 text-[#182016] sm:block" />
                   Jogeshwari West
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#6E7768]">
+                <p className="mt-1 text-[9px] leading-[1.35] text-[#6E7768] sm:mt-0.5 sm:text-[12px]">
                   Shastri Nagar · 400102
                 </p>
               </div>
@@ -1093,7 +1096,7 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
               scale: stageScale,
               rotate: stageRotate,
             }}
-            className="lg:col-span-7"
+            className="hidden lg:col-span-7 lg:block"
           >
             <motion.div
               initial={animateIntro ? { opacity: 0, scale: 0.92 } : false}
