@@ -6,6 +6,7 @@ import { MangoHero } from "./components/MangoHero";
 import { MidSection } from "./components/MidSection";
 import { Footer } from "./components/Footer";
 import { MobileActionBar } from "./components/MobileActionBar";
+import { MobileSplash } from "./components/MobileSplash";
 import { CartItem, OrderDrawer } from "./components/OrderDrawer";
 import { type HarvestBox, type RipenessId } from "./data/mangoes";
 import { BUSINESS } from "./data/business";
@@ -20,6 +21,7 @@ export function App() {
     "delivery"
   );
   const [pincode, setPincode] = useState(BUSINESS.postalCode);
+  const [splashActive, setSplashActive] = useState(false);
 
   const totalBoxes = cart.reduce((sum, item) => sum + item.qty, 0);
 
@@ -72,6 +74,9 @@ export function App() {
     <div className="min-h-screen bg-[#FAF7F2] text-[#182016] paper-grain selection:bg-[#F59E0B]/20 selection:text-[#182016]">
       <ScrollProgress />
 
+      {/* Mobile-only 3D logo entrance */}
+      <MobileSplash onVisibilityChange={setSplashActive} />
+
       {/* Top Header */}
       <Navbar
         cartCount={totalBoxes}
@@ -102,7 +107,7 @@ export function App() {
       <Footer onOpenReserve={() => setDrawerOpen(true)} />
 
       {/* Mobile 1-Tap Call / WhatsApp Floating Bar */}
-      <MobileActionBar hidden={drawerOpen || mobileMenuOpen} />
+      <MobileActionBar hidden={drawerOpen || mobileMenuOpen || splashActive} />
 
       {/* Slide Drawer for Ordering / Reserving */}
       <OrderDrawer

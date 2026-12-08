@@ -11,4 +11,13 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(root, "src") } },
+  build: {
+    rollupOptions: {
+      output: {
+        // Three.js is large and changes rarely: keep it in its own chunk so it
+        // can be cached across deploys and fetched on demand by lazy 3D views.
+        manualChunks: (id) => (id.includes("node_modules/three") ? "three" : undefined),
+      },
+    },
+  },
 });
