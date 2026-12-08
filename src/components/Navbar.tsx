@@ -61,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         className="sticky top-0 z-40 border-b border-[#182016]/[0.08] bg-[#FAF7F2]/92 backdrop-blur-md"
       >
         <div className="mx-auto flex h-[64px] w-full max-w-none items-center justify-between gap-2 px-4 sm:h-20 sm:px-8 xl:px-12 2xl:px-16">
-          {/* Brand — logo flips like a coin on hover */}
+          {/* Brand: logo flips like a coin on hover */}
           <a
             href="/#top"
             className="kof-coin-wrap flex min-w-0 items-center gap-2 sm:gap-3.5"

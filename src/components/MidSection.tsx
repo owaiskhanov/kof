@@ -198,7 +198,7 @@ export function MidSection({
                 </h3>
                 <p className="text-[13.5px] leading-relaxed text-[#455243] sm:text-[14.5px]">
                   Natural hay-ripened Alphonso is a live seasonal fruit. If any mangoes in your box turn out foul, simply{" "}
-                  <strong className="font-medium text-[#182016]">send us clear photos on WhatsApp</strong>—we will add the exact same number of replacement mangoes to your next order.
+                  <strong className="font-medium text-[#182016]">send us clear photos on WhatsApp</strong>, and we will add the exact same number of replacement mangoes to your next order.
                 </p>
                 <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[#1E3A1E]/14 bg-[#FAF7F2] px-3.5 py-2 font-mono text-[11.5px] text-[#2B3B2A]">
                   <span className="font-semibold text-[#B45309]">Example:</span>

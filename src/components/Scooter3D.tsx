@@ -6,7 +6,7 @@ import { useScroll } from "framer-motion";
 import { Truck } from "lucide-react";
 
 /* ==========================================================================
-   Disney / Pixar-inspired 3D Delivery Scooter — "Jogeshwari to your door"
+   Disney / Pixar-inspired 3D Delivery Scooter: "Jogeshwari to your door"
    --------------------------------------------------------------------------
    - Curvaceous vintage Vespa silhouette: continuous beveled step-through
      unibody, plump teardrop side cowls with chrome spears, cream horn tie,

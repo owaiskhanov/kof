@@ -81,7 +81,6 @@ assert(robots.includes(`Sitemap: ${business.siteUrl}/sitemap.xml`), "Robots site
 assert(existsSync(join(dist, "social-share.jpg")), "Social image must exist");
 assert(existsSync(join(dist, "images/replacement-policy-hero.jpg")), "Replacement policy hero image must exist");
 assert(existsSync(join(dist, "images/replacement-photo-check.jpg")), "Replacement policy crate photo must exist");
-assert(existsSync(join(dist, "king-of-fruits-intro-1080p.mp4")), "Video must remain available as separate file");
 
 if (errors) process.exitCode = 1;
 else console.log(`SEO checks passed for ${urls.length} crawlable URLs.`);

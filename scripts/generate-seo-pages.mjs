@@ -176,7 +176,7 @@ writePage(
     `<main class="wrap">${breadcrumbs(policyTrail)}${hero({
       kicker: "Freshness & quality promise · Jogeshwari West, Mumbai",
       title: "Foul mango replacement policy",
-      intro: "Naturally hay-ripened Ratnagiri and Devgad Alphonso is a living seasonal fruit—occasionally a mango can spoil inside even when it looks fine from outside. If any mangoes in your box turn out foul, send us clear photos on WhatsApp and we will add those exact mangoes as free replacements on your next order.",
+      intro: "Naturally hay-ripened Ratnagiri and Devgad Alphonso is a living seasonal fruit, so occasionally a mango can spoil inside even when it looks fine from outside. If any mangoes in your box turn out foul, send us clear photos on WhatsApp and we will add those exact mangoes as free replacements on your next order.",
       alt: "Hands carefully inspecting a ripe golden Alphonso mango over a straw-lined wooden crate",
       message: policyWaText,
       ctaLabel: "Share photos on WhatsApp",
