@@ -112,7 +112,6 @@ export function MidSection({
   }, [showScooter]);
 
   const pinResult = checkMumbaiPincode(pinInput);
-  const ripeness = RIPENESS_OPTIONS.find((r) => r.id === selectedRipeness)!;
 
   const addBox = (box: HarvestBox) => {
     onAddBox(box, selectedRipeness);
@@ -132,9 +131,6 @@ export function MidSection({
               Alphonso mango boxes, <span className="font-normal italic text-[#B45309]">chosen for your table.</span>
             </h2>
           </Reveal>
-          <p className="max-w-sm text-[14px] leading-relaxed text-[#5C6556]">
-            Select a box size and tell us how ripe you would like your Hapus. Harvest, packing and rates change through the season; we confirm the details before you order.
-          </p>
         </div>
 
         <div className="mb-7 flex flex-col gap-3 rounded-2xl border border-[#182016]/[0.08] bg-[#F2ECE1] p-3.5 sm:mb-9 sm:p-5">
@@ -157,7 +153,6 @@ export function MidSection({
               </button>
             ))}
           </div>
-          <p className="text-[13px] text-[#555E50]">{ripeness.description}</p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3 lg:gap-7">
@@ -171,7 +166,7 @@ export function MidSection({
                 </div>
                 <h3 className="font-serif text-[25px] text-[#182016]">{box.title}</h3>
                 <p className="text-[13px] text-[#6B7465]">{box.subtitle}</p>
-                <p className="mt-5 flex-1 border-t border-[#182016]/[0.08] pt-4 text-[13.5px] leading-[1.65] text-[#555E50]">{box.tastingNote}</p>
+                <div className="flex-1" />
                 <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#182016]/[0.08] pt-5">
                   <span className="font-mono text-[12px] text-[#555E50]">Ask today's rate</span>
                   <motion.button
@@ -298,7 +293,6 @@ export function MidSection({
             <div className="space-y-5 rounded-[24px] border border-[#182016]/[0.09] bg-[#FAF7F2] p-6 sm:p-8">
               <div>
                 <h3 className="font-serif text-[24px] text-[#182016]">Alphonso delivery areas in Mumbai</h3>
-                <p className="text-[13px] text-[#6E7768]">Our only location is in Jogeshwari West. These are places customers ask us to deliver to, not additional branches.</p>
               </div>
               <div>
                 <div className="mb-1 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7A8374]">
