@@ -11,12 +11,10 @@
     "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
-    "clsx": "2.1.1",
     "framer-motion": "^15.0.1",
     "lucide-react": "^1.88.0",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "tailwind-merge": "3.4.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
