@@ -7,11 +7,13 @@
   <meta name="description" content="Buy seasonal Ratnagiri and Devgad Alphonso (Hapus) mangoes from King of Fruits in Jogeshwari West. Ask about today's harvest, rates and same-day Mumbai delivery." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://kof.stalite.in/" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="theme-color" content="#FAF7F2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Fonts load asynchronously: no render-blocking third-party stylesheet. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" /></noscript>
   <meta property="og:locale" content="en_IN" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="King of Fruits" />
@@ -70,13 +72,25 @@
     ]
   }
   </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Crect width='500' height='500' rx='116' fill='%230B0E0A'/%3E%3Cpath fill='%23FFB300' d='M250 130c80 0 150 60 150 140S330 430 250 430 100 350 100 270s70-140 150-140z'/%3E%3C/svg%3E" />
   <style>
+    /* First paint is already the brand background: no white flash before CSS. */
+    html,
+    body {
+      background: #faf7f2;
+      margin: 0;
+    }
     #seo-fallback{min-height:100vh;background:#faf7f2;color:#182016;font-family:Arial,sans-serif}#seo-fallback a{color:#1e3a1e}#seo-fallback .wrap{width:min(100% - 40px,1920px);max-width:1920px;margin:auto;padding:28px 24px}#seo-fallback header{border-bottom:1px solid #dedbd2}#seo-fallback header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}#seo-fallback h1,#seo-fallback h2{font-family:Georgia,serif;font-weight:400;line-height:1.15}#seo-fallback h1{font-size:clamp(38px,6vw,68px);max-width:800px;margin:20px 0}#seo-fallback h2{font-size:30px}#seo-fallback p{line-height:1.7;color:#4c5547}#seo-fallback section{padding:48px 0;border-bottom:1px solid #e4dfd5}#seo-fallback .cta{display:inline-block;background:#182016;color:white;padding:13px 21px;border-radius:26px;text-decoration:none;margin:12px 10px 0 0}#seo-fallback nav{display:flex;flex-wrap:wrap;gap:14px}#seo-fallback footer{padding:30px 0;background:#182016;color:white}#seo-fallback footer p,#seo-fallback footer a{color:#e8e4dc}@media(max-width:760px){#seo-fallback header .wrap{height:68px;padding-block:0}#seo-fallback header nav{display:none}#seo-fallback section:first-child{padding-top:16px}#seo-fallback section:first-child .wrap{padding-top:0}#seo-fallback section:first-child .wrap>p:first-child{display:inline-flex;align-items:center;padding:6px 13px;margin:0;background:#f2ece1;border:1px solid #e5e0d7;border-radius:30px;font:11px/1.5 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#3a4335}#seo-fallback h1{font-family:'Newsreader',Georgia,serif;font-size:42px;line-height:1.06;letter-spacing:-.024em;margin:29px 0 28px}#seo-fallback section:first-child .wrap>p:nth-of-type(2){font-size:16.5px;line-height:1.72}#seo-fallback section:first-child .cta{margin-top:31px}}
   </style>
 </head>
-<body class="bg-[#FAF7F2] text-[#182016] antialiased selection:bg-[#F7B519]/25 selection:text-[#182016]">
+<body>
   <div id="root">
-    <!-- Visible HTML matching the client page for crawlers that do not run JavaScript. React replaces it on load. -->
+    <!--
+      Content for crawlers and visitors without JavaScript. It lives inside
+      <noscript> so it is present in the raw HTML but never paints while React
+      is mounting, which removes the flash of fallback markup on load.
+    -->
+    <noscript>
     <div id="seo-fallback">
       <header><div class="wrap"><strong>King of Fruits · Jogeshwari West, Mumbai</strong><nav aria-label="Site"><a href="/delivery-areas/">Mumbai delivery areas</a><a href="/replacement-policy/">Replacement policy</a><a href="/jogeshwari-west/">Our location</a><a href="/blog/">Local guides</a></nav></div></header>
       <main>
@@ -86,6 +100,7 @@
       </main>
       <footer><div class="wrap"><strong>King of Fruits</strong><p>Jogeshwari West · Mumbai 400102 · <a href="tel:+918655115473">086551 15473</a></p></div></footer>
     </div>
+    </noscript>
   </div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

@@ -11,6 +11,8 @@ const productPhoto = `${site}/images/alphonso-mango-editorial.jpg`;
 const published = "2026-12-07"; // Original live articles published on this date.
 const updated = "2026-12-08"; // These versions were revised on this date.
 
+const fontHref = "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap";
+
 const html = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const whatsApp = (message) => `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
 const json = (data) => JSON.stringify(data).replaceAll("<", "\\u003c");
@@ -39,6 +41,9 @@ function head({ path, title, description, type = "website", schema = [] }) {
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/seo.css"><meta name="theme-color" content="#FAF7F2">
+<style>html,body{background:#faf7f2;margin:0}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${fontHref}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${fontHref}"></noscript>
 <meta property="og:locale" content="en_IN"><meta property="og:site_name" content="${business.name}">
 <meta property="og:type" content="${type}"><meta property="og:url" content="${url}">
 <meta property="og:title" content="${html(title)}"><meta property="og:description" content="${html(description)}">
