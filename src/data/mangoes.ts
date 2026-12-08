@@ -3,7 +3,6 @@ export type RipenessId = "ready" | "staggered" | "hay";
 export interface RipenessOption {
   id: RipenessId;
   label: string;
-  description: string;
   colorDot: string;
 }
 
@@ -14,7 +13,6 @@ export interface HarvestBox {
   pieces: number;
   origin: string;
   badge?: string;
-  tastingNote: string;
 }
 
 export interface MumbaiZone {
@@ -28,19 +26,16 @@ export const RIPENESS_OPTIONS: RipenessOption[] = [
   {
     id: "staggered",
     label: "Mixed ripeness",
-    description: "Ask for a mix of fruit to eat soon and fruit to ripen at home, subject to the day's harvest.",
     colorDot: "#F59E0B",
   },
   {
     id: "ready",
     label: "Ready to enjoy",
-    description: "Ask which Alphonso mangoes are ready to eat. The team will confirm the current batch.",
     colorDot: "#EA7B00",
   },
   {
     id: "hay",
     label: "Ripen at home",
-    description: "Ask for fruit at an earlier stage and get storage guidance for your batch.",
     colorDot: "#749F28",
   },
 ];
@@ -52,7 +47,6 @@ export const HARVEST_BOXES: HarvestBox[] = [
     subtitle: "6 Alphonso mangoes",
     pieces: 6,
     origin: "Ratnagiri & Devgad",
-    tastingNote: "A small box for trying the season or sharing at home. Ask about the current fruit size, ripeness and rate.",
   },
   {
     id: "dozen",
@@ -61,7 +55,6 @@ export const HARVEST_BOXES: HarvestBox[] = [
     pieces: 12,
     origin: "Ratnagiri & Devgad",
     badge: "Popular choice",
-    tastingNote: "A seasonal box for the family table. We confirm the available harvest, packing and today's price before you order.",
   },
   {
     id: "gift-box",
@@ -70,7 +63,6 @@ export const HARVEST_BOXES: HarvestBox[] = [
     pieces: 24,
     origin: "Ratnagiri & Devgad",
     badge: "For sharing",
-    tastingNote: "Planning a mango gift? Share the recipient's address and preferred date so we can check availability and delivery.",
   },
 ];
 
