@@ -4,7 +4,6 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { type MotionValue } from "framer-motion";
-import { FlatMangoLogo } from "./FlatMangoLogo";
 
 /* Logo artboard is 500 x 500. These are the same outlines as the flat logo. */
 const CX = 263;
@@ -641,8 +640,15 @@ const HeroMango3D: React.FC<HeroMango3DProps> = ({
   return (
     <div ref={wrapRef} className={className || "relative"}>
       {failed ? (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <FlatMangoLogo size={300} variant="floating" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          {/* WebGL unavailable: a plain mango orb, never the old flat logo. */}
+          <div className="relative h-[58%] w-[58%] rounded-full bg-[radial-gradient(circle_at_32%_28%,#FFF08A_0%,#FFC21A_42%,#F7940A_70%,#DC6400_100%)] shadow-[0_34px_60px_-30px_rgba(220,100,0,0.6)]">
+            <span className="absolute -right-[4%] -top-[7%] h-[32%] w-[44%] rotate-[18deg] rounded-[100%_0_100%_0] bg-gradient-to-br from-[#5BE344] via-[#20911D] to-[#0A470A]" />
+            <span className="absolute left-[22%] top-[18%] h-[16%] w-[22%] rounded-full bg-white/35 blur-[6px]" />
+          </div>
         </div>
       ) : (
         <canvas

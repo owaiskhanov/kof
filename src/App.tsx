@@ -6,7 +6,7 @@ import { MangoHero } from "./components/MangoHero";
 import { MidSection } from "./components/MidSection";
 import { Footer } from "./components/Footer";
 import { MobileActionBar } from "./components/MobileActionBar";
-import { MobileSplash } from "./components/MobileSplash";
+import { AppSplash, willPlaySplash } from "./components/AppSplash";
 import { CartItem, OrderDrawer } from "./components/OrderDrawer";
 import { type HarvestBox, type RipenessId } from "./data/mangoes";
 import { BUSINESS } from "./data/business";
@@ -21,7 +21,9 @@ export function App() {
     "delivery"
   );
   const [pincode, setPincode] = useState(BUSINESS.postalCode);
-  const [splashActive, setSplashActive] = useState(false);
+  // First visit of the session: the splash covers the page up front so the
+  // hero holds its 3D stage until everything has been downloaded.
+  const [splashActive, setSplashActive] = useState(willPlaySplash);
 
   const totalBoxes = cart.reduce((sum, item) => sum + item.qty, 0);
 
@@ -74,8 +76,8 @@ export function App() {
     <div className="min-h-screen bg-[#FAF7F2] text-[#182016] paper-grain selection:bg-[#F59E0B]/20 selection:text-[#182016]">
       <ScrollProgress />
 
-      {/* Mobile-only 3D logo entrance */}
-      <MobileSplash onVisibilityChange={setSplashActive} />
+      {/* First-visit loading splash: preloads fonts, images and all 3D modules */}
+      <AppSplash onVisibilityChange={setSplashActive} />
 
       {/* Top Header */}
       <Navbar
@@ -89,6 +91,7 @@ export function App() {
         {/* Section 1: Hero */}
         <MangoHero
           id="top"
+          defer3D={splashActive}
           onReserve={() => setDrawerOpen(true)}
           storeHref="#jogeshwari"
         />

@@ -9,7 +9,8 @@
  *   - Cursor tilt, idle float, click/tap spin, scroll rotation
  *   - Floating 3D mango cubes and leaves
  *   - Word-by-word 3D headline entrance
- *   - Flat SVG fallback when WebGL is unavailable
+ *   - Loading spinner while the 3D module downloads
+ *   - CSS mango fallback when WebGL is unavailable
  *   - All required CSS keyframes and font setup
  *
  * INSTALL (if not already installed):
@@ -40,7 +41,6 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { FlatMangoLogo } from "./FlatMangoLogo";
 import {
   ArrowRight,
   MapPin,
@@ -51,8 +51,8 @@ import {
   Truck,
 } from "lucide-react";
 
-// Three.js stays out of the initial bundle: the 3D logo is only fetched when a
-// desktop hero or the mobile splash actually needs it.
+// Three.js stays out of the initial bundle: the 3D logo is only fetched when
+// the first-visit splash or the desktop hero actually needs it.
 const HeroMango3D = lazy(() => import("./HeroMango3D"));
 
 
@@ -120,6 +120,8 @@ interface MangoHeroProps {
   storeHref?: string;
   /** Optional DOM id for the hero section. */
   id?: string;
+  /** Hold the 3D stage until the loading splash has lifted away. */
+  defer3D?: boolean;
 }
 
 
@@ -127,6 +129,7 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
   onReserve,
   storeHref = "#jogeshwari",
   id = "mango-hero",
+  defer3D = false,
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [desktop, setDesktop] = useState(() =>
@@ -135,7 +138,6 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
-  const [requested3D, setRequested3D] = useState(false);
 
   useEffect(() => {
     const width = window.matchMedia("(min-width: 1024px)");
@@ -149,7 +151,9 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
       motion.removeEventListener("change", updateMotion);
     };
   }, []);
-  const show3D = (desktop && !reducedMotion) || requested3D;
+  // The 3D stage always mounts on desktop (static frame under reduced
+  // motion); it only waits for the first-visit loading splash to lift.
+  const show3D = desktop && !defer3D;
   const animateIntro = desktop && !reducedMotion;
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -357,8 +361,11 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
               {show3D ? (
                 <Suspense
                   fallback={
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <FlatMangoLogo size="86%" />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-center justify-center"
+                    >
+                      <span className="kof-loader" />
                     </div>
                   }
                 >
@@ -367,16 +374,7 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
                     exitProgress={scrollYProgress}
                   />
                 </Suspense>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setRequested3D(true)}
-                  aria-label="Load interactive 3D King of Fruits logo"
-                  className="absolute inset-0 flex cursor-pointer items-center justify-center"
-                >
-                  <FlatMangoLogo size="86%" />
-                </button>
-              )}
+              ) : null}
 
               {/* Floating labels */}
               <motion.div
@@ -405,8 +403,7 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
                 className="pointer-events-none absolute bottom-[1%] left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#7A8374]"
               >
                 <MousePointerClick className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Move to tilt · click to spin</span>
-                <span className="sm:hidden">{show3D ? "Tap the mango to spin" : "Tap the mango for 3D"}</span>
+                <span>Move to tilt · click to spin</span>
               </motion.div>
             </div>
             </motion.div>

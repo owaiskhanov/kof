@@ -78,6 +78,19 @@ body {
 .kof-pop-in   { animation: kof-pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .kof-fade-in  { animation: kof-fade-in 0.3s ease both; }
 
+/* Shared loading spinner shown while a 3D module downloads */
+@keyframes kof-loader-spin {
+  to { transform: rotate(360deg); }
+}
+.kof-loader {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(24, 32, 22, 0.12);
+  border-top-color: #f59e0b;
+  animation: kof-loader-spin 0.9s linear infinite;
+}
+
 /* Logo flips like a coin in 3D when its row is hovered */
 .kof-coin-wrap {
   perspective: 600px;
@@ -136,6 +149,9 @@ body {
   }
   .kof-coin-wrap:hover .kof-coin {
     transform: none;
+  }
+  .kof-loader {
+    animation-duration: 2.6s;
   }
 }
 
