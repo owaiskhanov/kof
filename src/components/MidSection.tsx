@@ -120,20 +120,20 @@ export function MidSection({
   };
 
   return (
-    <section className="space-y-16 py-14 sm:space-y-24 sm:py-24">
-      <div id="harvest" className="mx-auto w-full max-w-none scroll-mt-24 px-4 sm:px-8 xl:px-12 2xl:px-16">
-        <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
+    <section className="space-y-20 py-16 sm:space-y-24 sm:py-24">
+      <div id="harvest" className="mx-auto w-full max-w-none scroll-mt-24 px-5 sm:px-8 xl:px-12 2xl:px-16">
+        <div className="mb-7 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
           <Reveal className="max-w-xl space-y-3">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B45309]">
               Ratnagiri & Devgad | Seasonal harvest
             </span>
-            <h2 className="font-serif text-[29px] font-light leading-[1.12] tracking-[-0.02em] text-[#182016] sm:text-[44px]">
+            <h2 className="font-serif text-[27px] font-light leading-[1.18] tracking-[-0.015em] text-[#182016] sm:text-[44px]">
               Alphonso mango boxes, <span className="font-normal italic text-[#B45309]">chosen for your table.</span>
             </h2>
           </Reveal>
         </div>
 
-        <div className="mb-7 flex flex-col gap-3 rounded-2xl border border-[#182016]/[0.08] bg-[#F2ECE1] p-3.5 sm:mb-9 sm:p-5">
+        <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-[#182016]/[0.06] bg-[#F2ECE1]/70 p-4 sm:mb-9 sm:border-[#182016]/[0.08] sm:bg-[#F2ECE1] sm:p-5">
           <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#636C5D]">Ripeness preference</span>
           <div className="flex flex-wrap gap-2">
             {RIPENESS_OPTIONS.map((option) => (
@@ -142,7 +142,7 @@ export function MidSection({
                 type="button"
                 onClick={() => onChangeRipeness(option.id)}
                 aria-pressed={selectedRipeness === option.id}
-                      className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-2 text-[12px] transition-colors sm:px-4 sm:text-[13px] ${
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2.5 text-[12.5px] transition-colors sm:px-4 sm:py-2 sm:text-[13px] ${
                   selectedRipeness === option.id
                     ? "bg-[#182016] text-[#FAF7F2]"
                     : "border border-[#182016]/[0.08] bg-[#FAF7F2] text-[#4D5548] hover:border-[#182016]/30"
@@ -155,7 +155,7 @@ export function MidSection({
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3 lg:gap-7">
+        <div className="grid gap-7 md:grid-cols-3 lg:gap-7">
           {HARVEST_BOXES.map((box, index) => (
             <Reveal key={box.id} delay={index * 0.09} y={30} className="h-full">
               <article className="flex h-full flex-col rounded-[24px] border border-[#182016]/[0.09] bg-[#FDFBF7] p-6 shadow-[0_20px_48px_-32px_rgba(24,32,22,0.3)] sm:p-7">
@@ -186,21 +186,26 @@ export function MidSection({
 
         {/* Foul Mango Replacement Promise */}
         <Reveal delay={0.12} y={24} className="mt-8">
-          <div className="rounded-[24px] border border-[#1E3A1E]/18 bg-[#EEF4EC]/85 p-5 sm:p-7">
+          <div className="rounded-[24px] border border-[#1E3A1E]/18 bg-[#EEF4EC]/85 p-6 sm:p-7">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-              <div className="max-w-2xl space-y-2.5">
+              <div className="max-w-2xl space-y-3">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#1E3A1E]">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>Freshness &amp; Replacement Promise</span>
+                  <span>Replacement Promise</span>
                 </span>
-                <h3 className="font-serif text-[24px] leading-snug text-[#182016] sm:text-[28px]">
+                <h3 className="font-serif text-[23px] leading-snug text-[#182016] sm:text-[28px]">
                   Foul mangoes? We replace them on your next order.
                 </h3>
-                <p className="text-[13.5px] leading-relaxed text-[#455243] sm:text-[14.5px]">
-                  Natural hay-ripened Alphonso is a live seasonal fruit. If any mangoes in your box turn out foul, simply{" "}
-                  <strong className="font-medium text-[#182016]">send us clear photos on WhatsApp</strong>, and we will add the exact same number of replacement mangoes to your next order.
+                <p className="text-[13.5px] leading-[1.75] text-[#455243] sm:text-[14.5px]">
+                  <span className="sm:hidden">
+                    If any mangoes turn out foul, send clear photos on WhatsApp and we add the same number to your next order.
+                  </span>
+                  <span className="hidden sm:inline">
+                    Natural hay-ripened Alphonso is a live seasonal fruit. If any mangoes in your box turn out foul, simply{" "}
+                    <strong className="font-medium text-[#182016]">send us clear photos on WhatsApp</strong>, and we will add the exact same number of replacement mangoes to your next order.
+                  </span>
                 </p>
-                <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[#1E3A1E]/14 bg-[#FAF7F2] px-3.5 py-2 font-mono text-[11.5px] text-[#2B3B2A]">
+                <div className="hidden flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[#1E3A1E]/14 bg-[#FAF7F2] px-3.5 py-2 font-mono text-[11.5px] text-[#2B3B2A] sm:inline-flex">
                   <span className="font-semibold text-[#B45309]">Example:</span>
                   <span>Buy 1 Dozen (12)</span>
                   <span aria-hidden="true">→</span>
@@ -237,14 +242,14 @@ export function MidSection({
         </Reveal>
       </div>
 
-      <div id="mumbai-delivery" className="scroll-mt-20 border-y border-[#182016]/[0.08] bg-[#F2ECE1]/80 py-14 sm:py-16">
-        <div className="mx-auto grid w-full max-w-none gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:gap-14 xl:px-12 2xl:px-16">
+      <div id="mumbai-delivery" className="scroll-mt-20 border-y border-[#182016]/[0.08] bg-[#F2ECE1]/80 py-16 sm:py-16">
+        <div className="mx-auto grid w-full max-w-none gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 xl:px-12 2xl:px-16">
           <Reveal className="space-y-5 lg:col-span-5">
             <div className="space-y-3">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#1E3A1E]">
                 <Truck className="h-3.5 w-3.5" /> Same-day delivery in season
               </span>
-              <h2 className="font-serif text-[32px] font-light leading-[1.12] text-[#182016] sm:text-[38px]">
+              <h2 className="font-serif text-[27px] font-light leading-[1.18] text-[#182016] sm:text-[38px]">
                 From Jogeshwari West to <span className="italic text-[#B45309]">your Mumbai door.</span>
               </h2>
               <p className="text-[14px] leading-relaxed text-[#555E50]">
@@ -266,7 +271,7 @@ export function MidSection({
                   className="w-full rounded-xl border border-[#182016]/15 bg-[#F2ECE1]/80 py-3.5 pl-11 pr-4 font-mono text-[15px] focus:border-[#182016]/50 focus:outline-none"
                 />
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="hidden flex-wrap gap-1.5 sm:flex">
                 {SAMPLE_PINS.map((item) => (
                   <button
                     key={item.pin}
@@ -292,10 +297,10 @@ export function MidSection({
           <Reveal delay={0.1} className="lg:col-span-7">
             <div className="space-y-5 rounded-[24px] border border-[#182016]/[0.09] bg-[#FAF7F2] p-6 sm:p-8">
               <div>
-                <h3 className="font-serif text-[24px] text-[#182016]">Alphonso delivery areas in Mumbai</h3>
+                <h3 className="font-serif text-[21px] text-[#182016] sm:text-[24px]">Alphonso delivery areas in Mumbai</h3>
               </div>
               <div>
-                <div className="mb-1 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7A8374]">
+                <div className="mb-1 hidden items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7A8374] sm:flex">
                   <span>Scroll to follow the mango courier</span><span>Jogeshwari to your door</span>
                 </div>
                 <div ref={courierPathRef} className="relative -mx-3 h-[215px] sm:h-[260px] xl:h-[290px]">
@@ -304,10 +309,10 @@ export function MidSection({
               </div>
               <div className="divide-y divide-[#182016]/[0.07] border-t border-[#182016]/[0.08]">
                 {MUMBAI_ZONES.map((zone) => (
-                  <div key={zone.id} className="py-3">
+                  <div key={zone.id} className="py-4">
                     <h4 className="text-[14px] font-medium text-[#182016]">{zone.name}</h4>
-                    <p className="text-[12.5px] leading-relaxed text-[#6E7768]">{zone.areas}</p>
-                    <p className="mt-1 text-[11.5px] text-[#476043]">{zone.serviceNote}</p>
+                    <p className="mt-1 text-[12.5px] leading-[1.7] text-[#6E7768]">{zone.areas}</p>
+                    <p className="mt-1 text-[11.5px] leading-[1.6] text-[#476043]">{zone.serviceNote}</p>
                   </div>
                 ))}
               </div>
@@ -325,8 +330,8 @@ export function MidSection({
         </div>
       </div>
 
-      <div id="jogeshwari" className="mx-auto w-full max-w-none scroll-mt-24 px-4 sm:px-8 xl:px-12 2xl:px-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div id="jogeshwari" className="mx-auto w-full max-w-none scroll-mt-24 px-5 sm:px-8 xl:px-12 2xl:px-16">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           <Reveal y={30} className="lg:col-span-6">
             <figure>
               <img
@@ -337,22 +342,22 @@ export function MidSection({
                 height="600"
                 className="aspect-[4/3] w-full rounded-[24px] object-cover"
               />
-              <figcaption className="mt-2 font-mono text-[10px] text-[#7A8374]">Illustrative image; call before visiting the actual location.</figcaption>
+              <figcaption className="mt-2 hidden font-mono text-[10px] text-[#7A8374] sm:block">Illustrative image; call before visiting the actual location.</figcaption>
             </figure>
           </Reveal>
           <Reveal delay={0.1} className="space-y-6 lg:col-span-6">
             <div className="space-y-3">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B45309]">Our one Mumbai location</span>
-              <h2 className="font-serif text-[34px] font-light leading-[1.12] text-[#182016] sm:text-[42px]">Find King of Fruits in <span className="italic text-[#B45309]">Jogeshwari West.</span></h2>
-              <p className="text-[15px] leading-[1.7] text-[#555E50]">Our Shastri Nagar location is the starting point for Mumbai mango enquiries. Call or message before you visit to confirm seasonal stock and whether collection is available.</p>
+              <h2 className="font-serif text-[28px] font-light leading-[1.15] text-[#182016] sm:text-[42px]">Find King of Fruits in <span className="italic text-[#B45309]">Jogeshwari West.</span></h2>
+              <p className="text-[14.5px] leading-[1.8] text-[#555E50] sm:text-[15px] sm:leading-[1.7]"><span className="sm:hidden">Call or message before visiting to confirm stock and collection.</span><span className="hidden sm:inline">Our Shastri Nagar location is the starting point for Mumbai mango enquiries. Call or message before you visit to confirm seasonal stock and whether collection is available.</span></p>
             </div>
             <address className="space-y-3 border-y border-[#182016]/[0.08] py-5 not-italic">
               <div className="flex items-start gap-3"><MapPin className="mt-1 h-4 w-4 shrink-0 text-[#B45309]" /><p className="text-[14px] leading-relaxed text-[#182016]"><strong>{BUSINESS.name}</strong><br />{BUSINESS.fullAddress}</p></div>
               <a href={`tel:${BUSINESS.telephone}`} className="flex items-center gap-3 text-[14px] font-medium text-[#182016] hover:underline"><Phone className="h-4 w-4 text-[#1E3A1E]" />{BUSINESS.phoneDisplay}</a>
               <p className="flex items-center gap-3 text-[13px] text-[#6B7465]"><Clock3 className="h-4 w-4" />Please confirm visiting hours before coming.</p>
             </address>
-                <div className="grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
-                  <a href={whatsappLink("Hi King of Fruits, I would like to enquire about Alphonso mangoes and visiting your Jogeshwari West location.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#182016] px-5 py-3.5 text-[13px] font-medium text-white sm:justify-start"><MessageCircle className="h-4 w-4 text-[#F59E0B]" />Message us</a>
+                <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+                  <a href={whatsappLink("Hi King of Fruits, I would like to enquire about Alphonso mangoes and visiting your Jogeshwari West location.")} target="_blank" rel="noopener noreferrer" className="col-span-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#182016] px-5 py-3.5 text-[13.5px] font-medium text-white sm:col-span-1 sm:justify-start sm:text-[13px]"><MessageCircle className="h-4 w-4 text-[#F59E0B]" />Message us</a>
                   <button type="button" onClick={onSchedulePickup} className="cursor-pointer rounded-full border border-[#182016]/20 px-5 py-3.5 text-[13px] font-medium text-[#182016] hover:bg-[#F2ECE1]">Ask about collection</button>
                   <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#182016]/20 px-5 py-3.5 text-[13px] font-medium text-[#182016] hover:bg-[#F2ECE1] sm:justify-start"><Store className="h-4 w-4" />Directions</a>
                 </div>

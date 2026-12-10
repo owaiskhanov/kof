@@ -85,6 +85,11 @@ address{font-style:normal;line-height:1.8}
 .foot-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:38px}
 .site-foot strong{color:white}
 .foot-bottom{border-top:1px solid #ffffff20;margin-top:30px;padding-top:16px;color:#a5b09f;font:11px 'DM Mono',monospace}
+.foot-fssai{margin-top:26px;padding-top:20px;border-top:1px solid #ffffff20;font:12px 'DM Mono',monospace;color:#c6d0c0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.foot-fssai-label{color:#a5b09f;text-transform:uppercase;letter-spacing:.14em;font-size:10px}
+.foot-fssai a{color:white;text-decoration:none;letter-spacing:.06em;border-bottom:1px solid #ffffff40;padding-bottom:2px}
+.foot-fssai a:hover{border-bottom-color:#f59e0b}
+.foot-fssai-note{color:#8d978a;font-size:11px}
 .mobile-bar{display:none}
 @media(max-width:760px){
   .wrap{width:min(100% - 32px,1920px)}

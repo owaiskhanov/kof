@@ -213,45 +213,52 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
         className="pointer-events-none absolute bottom-[-30%] left-[-10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(30,122,34,0.10)_0%,transparent_68%)]"
       />
 
-      <div className="relative mx-auto w-full max-w-none px-5 pb-14 pt-3 sm:px-8 sm:pb-20 sm:pt-12 xl:px-12 2xl:px-16">
+      <div className="relative mx-auto w-full max-w-none px-6 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-12 xl:px-12 2xl:px-16">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8 xl:gap-12">
           {/* ---------------- Left: copy ---------------- */}
           <motion.div
             style={{ y: copyY, opacity: copyOpacity }}
-            className="space-y-7 lg:col-span-5"
+            className="space-y-9 lg:col-span-5 lg:space-y-7"
           >
             <motion.div
               initial={animateIntro ? { opacity: 0, y: 18 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#182016]/[0.08] bg-[#F2ECE1] px-3 py-1.5 sm:gap-2 sm:px-3.5"
+              className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#182016]/[0.08] bg-[#F2ECE1] px-3.5 py-2 sm:px-3.5 sm:py-1.5"
             >
               <span className="relative flex h-1.5 w-1.5 shrink-0 sm:h-2 sm:w-2">
                 <span className="mh-ping absolute inline-flex h-full w-full rounded-full bg-[#1E7A22]" />
                 <span className="relative inline-flex h-full w-full rounded-full bg-[#1E7A22]" />
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.06em] text-[#3A4335] sm:text-[11px] sm:tracking-[0.14em]">
-                <span className="sm:hidden">Seasonal Hapus · Jogeshwari West</span>
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#3A4335] sm:text-[11px] sm:tracking-[0.14em]">
+                <span className="sm:hidden">Seasonal Hapus · Mumbai</span>
                 <span className="hidden sm:inline">Seasonal Alphonso · Jogeshwari West · Mumbai</span>
               </span>
             </motion.div>
 
-            <h1 className="font-serif text-[36px] font-light leading-[1.08] tracking-[-0.024em] text-[#182016] sm:text-[56px] lg:text-[64px] xl:text-[72px] 2xl:text-[78px]">
+            <h1 className="font-serif text-[34px] font-light leading-[1.12] tracking-[-0.02em] text-[#182016] sm:text-[56px] lg:text-[64px] xl:text-[72px] 2xl:text-[78px]">
               <span className="block sm:hidden">King of <em className="font-normal text-[#B45309]">Fruits</em></span>
               <span className="hidden sm:inline">King of <em className="font-normal text-[#B45309]">Fruits</em>.<br />Alphonso mangoes in Mumbai</span>
-              <span className="mt-1 block text-[27px] font-normal leading-[1.1] sm:hidden">Alphonso mangoes in Mumbai</span>
+              <span className="mt-2 block text-[22px] font-normal leading-[1.25] text-[#4C5547] sm:hidden">Alphonso mangoes in Mumbai</span>
             </h1>
 
             <motion.p
               initial={animateIntro ? { opacity: 0, y: 22 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-xl text-[15px] leading-[1.65] text-[#555E50] sm:text-[18px] sm:leading-[1.72]"
+              className="max-w-xl text-[14.5px] leading-[1.75] text-[#555E50] sm:text-[18px] sm:leading-[1.72]"
             >
-              Ratnagiri and Devgad Hapus, naturally ripened in hay. We are based
-              in <strong className="font-medium text-[#182016]">Jogeshwari West</strong>
-              {" "}and offer same-day Mumbai delivery in mango season when stock
-              and your route allow. Message us to confirm today's harvest.
+              <span className="sm:hidden">
+                Ratnagiri and Devgad Hapus, hay-ripened. Based in{" "}
+                <strong className="font-medium text-[#182016]">Jogeshwari West</strong>, delivering
+                across Mumbai in season.
+              </span>
+              <span className="hidden sm:inline">
+                Ratnagiri and Devgad Hapus, naturally ripened in hay. We are based
+                in <strong className="font-medium text-[#182016]">Jogeshwari West</strong>
+                {" "}and offer same-day Mumbai delivery in mango season when stock
+                and your route allow. Message us to confirm today's harvest.
+              </span>
             </motion.p>
 
             <motion.div
@@ -275,7 +282,7 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
                 href={storeHref}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#182016]/18 px-5 py-3.5 text-[14px] font-medium text-[#182016] transition-colors hover:bg-[#F2ECE1] sm:w-auto sm:justify-start"
+                className="inline-flex items-center justify-center gap-1.5 self-start px-1 py-1 text-[13px] font-medium text-[#4C5547] underline underline-offset-4 transition-colors hover:text-[#182016] sm:justify-start sm:rounded-full sm:border sm:border-[#182016]/18 sm:px-5 sm:py-3.5 sm:text-[14px] sm:no-underline sm:hover:bg-[#F2ECE1]"
               >
                 <Store className="h-4 w-4 text-[#666F60]" />
                 <span>Find us in Jogeshwari West</span>
@@ -286,35 +293,32 @@ export const MangoHero: React.FC<MangoHeroProps> = ({
               initial={animateIntro ? { opacity: 0, y: 20 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
-              className="grid max-w-lg grid-cols-3 items-start gap-x-2 border-t border-[#182016]/[0.08] pt-4 sm:gap-4 sm:pt-6"
+              className="hidden max-w-lg grid-cols-3 items-start gap-x-4 border-t border-[#182016]/[0.08] pt-6 sm:grid sm:gap-4"
             >
-              <div className="min-w-0">
-                <ShieldCheck className="h-4 w-4 text-[#1E3A1E] sm:hidden" />
-                <p className="mt-1 flex items-center gap-1 whitespace-nowrap font-mono text-[9.5px] font-medium leading-tight text-[#182016] sm:mt-0 sm:gap-1.5 sm:text-[12.5px]">
-                  <ShieldCheck className="hidden h-4 w-4 shrink-0 text-[#1E3A1E] sm:block" />
+              <div className="hidden min-w-0 sm:block">
+                <p className="flex items-center gap-1.5 whitespace-nowrap font-mono text-[12.5px] font-medium leading-tight text-[#182016]">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#1E3A1E]" />
                   Zero Carbide
                 </p>
-                <p className="mt-1 text-[9px] leading-[1.35] text-[#6E7768] sm:mt-0.5 sm:text-[12px]">
+                <p className="mt-0.5 text-[12px] leading-[1.35] text-[#6E7768]">
                   100% natural hay-ripened
                 </p>
               </div>
-              <div className="min-w-0 sm:border-l sm:border-[#182016]/[0.08] sm:pl-4">
-                <Truck className="h-4 w-4 text-[#B45309] sm:hidden" />
-                <p className="mt-1 flex items-center gap-1 whitespace-nowrap font-mono text-[9.5px] font-medium leading-tight text-[#182016] sm:mt-0 sm:gap-1.5 sm:text-[12.5px]">
-                  <Truck className="hidden h-4 w-4 shrink-0 text-[#B45309] sm:block" />
+              <div className="hidden min-w-0 sm:block sm:border-l sm:border-[#182016]/[0.08] sm:pl-4">
+                <p className="flex items-center gap-1.5 whitespace-nowrap font-mono text-[12.5px] font-medium leading-tight text-[#182016]">
+                  <Truck className="h-4 w-4 shrink-0 text-[#B45309]" />
                   Same-Day
                 </p>
-                <p className="mt-1 text-[9px] leading-[1.35] text-[#6E7768] sm:mt-0.5 sm:text-[12px]">
+                <p className="mt-0.5 text-[12px] leading-[1.35] text-[#6E7768]">
                   Ask about your PIN
                 </p>
               </div>
-              <div className="min-w-0 sm:border-l sm:border-[#182016]/[0.08] sm:pl-4">
-                <MapPin className="h-4 w-4 text-[#182016] sm:hidden" />
-                <p className="mt-1 flex items-center gap-1 whitespace-nowrap font-mono text-[9.5px] font-medium leading-tight text-[#182016] sm:mt-0 sm:gap-1.5 sm:text-[12.5px]">
-                  <MapPin className="hidden h-4 w-4 shrink-0 text-[#182016] sm:block" />
+              <div className="hidden min-w-0 sm:block sm:border-l sm:border-[#182016]/[0.08] sm:pl-4">
+                <p className="flex items-center gap-1.5 whitespace-nowrap font-mono text-[12.5px] font-medium leading-tight text-[#182016]">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#182016]" />
                   Jogeshwari West
                 </p>
-                <p className="mt-1 text-[9px] leading-[1.35] text-[#6E7768] sm:mt-0.5 sm:text-[12px]">
+                <p className="mt-0.5 text-[12px] leading-[1.35] text-[#6E7768]">
                   Shastri Nagar · 400102
                 </p>
               </div>
