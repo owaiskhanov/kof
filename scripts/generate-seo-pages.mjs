@@ -64,7 +64,7 @@ function footer(waText = "Hi King of Fruits, I would like to enquire about Alpho
   return `<footer class="site-foot"><div class="wrap foot-grid">
 <div><strong>King of Fruits</strong><p>Seasonal Ratnagiri and Devgad Alphonso (Hapus) mangoes. Based in Jogeshwari West, Mumbai.</p><a href="/delivery-areas/">Delivery areas</a> · <a href="/replacement-policy/">Replacement policy</a> · <a href="/blog/">Ordering guides</a></div>
 <address><strong>Our only Mumbai location</strong><br>${html(business.fullAddress)}<br><a href="tel:${business.telephone}">${business.phoneDisplay}</a> · <a href="${business.mapsUrl}" rel="noopener noreferrer" target="_blank">Directions</a><br>Call or message before visiting.</address>
-</div><div class="wrap foot-bottom">King of Fruits · Jogeshwari West, Mumbai 400102</div></footer>
+</div><div class="wrap foot-fssai"><span class="foot-fssai-label">FSSAI Licence No.</span> <a href="https://foscos.fssai.gov.in/consumereducation/search" rel="noopener noreferrer" target="_blank">${html(business.fssaiLicence)}</a> <span class="foot-fssai-note">· Verify on FSSAI FoSCoS</span></div><div class="wrap foot-bottom">King of Fruits · Jogeshwari West, Mumbai 400102</div></footer>
 <div class="mobile-bar" aria-label="Quick contact actions"><a class="mb-call" href="tel:${business.telephone}">Call ${business.phoneDisplay}</a><a class="mb-wa" href="${whatsApp(waText)}" rel="noopener noreferrer" target="_blank">WhatsApp</a></div>`;
 }
 
