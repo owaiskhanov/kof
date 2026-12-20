@@ -1,0 +1,9 @@
+{
+  "install": "npm ci --no-audit --no-fund",
+  "terminals": [
+    {
+      "name": "kof Dev Server",
+      "command": "npm run dev"
+    }
+  ]
+}
